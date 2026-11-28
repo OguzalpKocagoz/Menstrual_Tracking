@@ -60,23 +60,18 @@ her yüklemede sormaz.
 
 ## App Privacy ("Gizlilik etiketleri")
 
-Apple'ın tanımında "toplanan veri" = cihazdan dışarı gönderilen veri. Döngü,
-belirti, not, sıcaklık kayıtları telefondan çıkmaz → **beyan edilmez**.
-Beyan edilecekler yalnızca reklam SDK'sının (Google AdMob) verileri:
+iPhone sürümünde reklam ya da analiz kütüphanesi yok (AdMob yalnızca Android
+derlemesine bağlanır, bkz. `react-native.config.js`). Döngü kayıtları telefondan
+çıkmaz. Bu yüzden App Store Connect'te:
 
-| Veri türü | Kullanım amacı | Kullanıcıya bağlı mı | Takip için mi |
-|---|---|---|---|
-| Tanımlayıcılar › Cihaz kimliği (IDFA) | Üçüncü taraf reklam | Hayır | **Evet** (yalnızca ATT izni verilirse) |
-| Kullanım verileri › Reklam verileri | Üçüncü taraf reklam, Analiz | Hayır | Evet |
-| Kullanım verileri › Ürün etkileşimi | Analiz | Hayır | Hayır |
-| Konum › Yaklaşık konum | Üçüncü taraf reklam | Hayır | Hayır |
-| Tanılama › Kilitlenme / Performans verileri | Analiz | Hayır | Hayır |
+- **"Veri toplanmıyor" (Data Not Collected)** seçilir.
+- Takip (ATT) izni istenmez.
 
-> Bu tablo Google'ın "AdMob için App Store veri açıklaması" sayfası esas
-> alınarak hazırlandı; göndermeden önce o sayfanın güncel hâliyle
-> karşılaştırılmalı. Hesap/partner özelliği gelince güncellenmeli.
+### Tacir (DSA) beyanı
 
-**"Sağlık ve Fitness"** veri türünü işaretleme: veriler cihazdan çıkmıyor.
+iPhone sürümü para kazanmıyor (reklam yok, satın alma yok) → App Store
+Connect'te **tacir değil** beyan edilir; AB'de adres gösterilmez. Reklam ya da
+satın alma eklenirse beyan güncellenmeli.
 
 ---
 

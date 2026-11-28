@@ -1,9 +1,10 @@
+import { Redirect } from "expo-router";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { ShapeGlyph } from "@/components/night-sky";
 import { Body, Button, Card, Heading, Screen, Title } from "@/components/ui";
 import { useI18n } from "@/i18n";
-import { usePremium } from "@/lib/premium";
+import { PREMIUM_ENABLED, usePremium } from "@/lib/premium";
 import { useTheme } from "@/lib/theme";
 
 type Plan = "monthly" | "yearly";
@@ -21,6 +22,10 @@ export default function PremiumScreen() {
   const { palette, sky } = useTheme();
   const { isPremium } = usePremium();
   const [plan, setPlan] = useState<Plan>("yearly");
+
+  // Premium kapalıyken bu ekran bir bağlantıyla bile açılmasın: satın
+  // alınamayan bir abonelik ekranı mağaza incelemesinde sorun çıkarır.
+  if (!PREMIUM_ENABLED) return <Redirect href="/" />;
 
   return (
     <Screen edges={[]}>

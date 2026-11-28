@@ -1,24 +1,27 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { isRunningInExpoGo } from "expo";
 import { Platform, StyleSheet, View } from "react-native";
-import { requestTrackingPermissionsAsync } from "expo-tracking-transparency";
 import { usePremium } from "./premium";
 
 type AdsModule = typeof import("react-native-google-mobile-ads");
 
 /**
- * Reklam modülü yalnızca kendi derlememizde yüklenir. Expo Go'nun içinde
- * Google reklam modülü yok; statik import edilse uygulama Expo Go'da açılışta
- * çökerdi. Expo Go'da (telefonda hızlı deneme) reklam hiç gösterilmez, geri
- * kalan her şey çalışır.
+ * Reklam modülü yalnızca Android'deki kendi derlememizde yüklenir. iOS'ta
+ * yerel modül hiç yok; Expo Go'nun içinde de Google reklam modülü yok. Statik
+ * import edilse uygulama bu ortamlarda açılışta çökerdi.
  */
-const Ads: AdsModule | null = isRunningInExpoGo()
-  ? null
-  : // eslint-disable-next-line @typescript-eslint/no-require-imports
-    (require("react-native-google-mobile-ads") as AdsModule);
+const Ads: AdsModule | null =
+  Platform.OS !== "android" || isRunningInExpoGo()
+    ? null
+    : // eslint-disable-next-line @typescript-eslint/no-require-imports
+      (require("react-native-google-mobile-ads") as AdsModule);
 
 /**
- * Reklamlar (AdMob).
+ * Reklamlar (AdMob) — YALNIZCA ANDROID.
+ *
+ * iPhone sürümü reklamsız: kütüphane iOS'a hiç bağlanmaz (react-native.config.js)
+ * ve burada da yalnızca Android'de yüklenir. Bu yüzden App Store tarafında
+ * takip izni (ATT) penceresi de yoktur.
  *
  * Kurallar — bu bir sağlık uygulaması olduğu için bilerek sıkı:
  * - **Sağlık verisi reklama gitmez.** Reklam isteğine hiçbir anahtar kelime,
@@ -33,8 +36,6 @@ const Ads: AdsModule | null = isRunningInExpoGo()
  *   banner. Tam ekran (interstitial) reklam yok; kayıt girerken, kilit ve
  *   karşılama ekranlarında reklam yok.
  * - Premium kullanıcı hiç reklam görmez; SDK onlar için başlatılmaz bile.
- * - iPhone'da Apple'ın takip izni (ATT) rıza formundan SONRA, SDK başlamadan
- *   önce sorulur. Reddedilirse de reklam gösterilir, yalnızca kişiselleştirilmez.
  */
 
 /**
@@ -75,16 +76,9 @@ function startSdk(ads: AdsModule): Promise<void> {
   return sdkStarted;
 }
 
-let trackingAsked: Promise<unknown> | null = null;
-
 async function startIfAllowed(ads: AdsModule): Promise<boolean> {
   const { canRequestAds } = await ads.AdsConsent.getConsentInfo();
   if (!canRequestAds) return false;
-  if (Platform.OS === "ios") {
-    // Bir kez sorulur; sistem ikinci kez pencere göstermez, sonucu hatırlar.
-    trackingAsked ??= requestTrackingPermissionsAsync().catch(() => undefined);
-    await trackingAsked;
-  }
   await startSdk(ads);
   return true;
 }

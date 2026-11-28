@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Döngüm",
+    "name": "Dongum",
     "slug": "dongum",
     "owner": "ddmo",
     "scheme": "dongum",
@@ -88,14 +88,20 @@
         }
       ],
       [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#19070e",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 180,
+          "resizeMode": "contain"
+        }
+      ],
+      "expo-sharing",
+      [
         "react-native-google-mobile-ads",
         {
           "androidAppId": "ca-app-pub-3940256099942544~3347511713",
-          "iosAppId": "ca-app-pub-3940256099942544~1458002511",
-          "delayAppMeasurementInit": true,
-          "skAdNetworkItems": [
-            "cstr6suwn9.skadnetwork"
-          ]
+          "delayAppMeasurementInit": true
         }
       ],
       [
@@ -107,19 +113,9 @@
         }
       ],
       [
-        "expo-splash-screen",
+        "./plugins/with-display-name",
         {
-          "backgroundColor": "#19070e",
-          "image": "./assets/splash-icon.png",
-          "imageWidth": 180,
-          "resizeMode": "contain"
-        }
-      ],
-      "expo-sharing",
-      [
-        "expo-tracking-transparency",
-        {
-          "userTrackingPermission": "Döngüm uses this only to show you more relevant ads. Your cycle and health entries are never used for ads."
+          "name": "Döngüm"
         }
       ]
     ],
