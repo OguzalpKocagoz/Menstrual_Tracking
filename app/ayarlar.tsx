@@ -173,6 +173,12 @@ export default function SettingsScreen() {
       )}
 
       <Card>
+        <Heading>{t.partner.title}</Heading>
+        <Body muted>{t.partner.settingsHint}</Body>
+        <Button variant="secondary" label={t.partner.open} onPress={() => router.push("/partner")} />
+      </Card>
+
+      <Card>
         <Heading>{t.settings.theme}</Heading>
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 12 }}>
           {APP_THEMES.map((theme) => {

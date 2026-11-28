@@ -27,6 +27,8 @@ export interface Settings {
   reminderFertile: boolean;
   /** Döngü gözlemleri (klinik sınır karşılaştırması) gösterilsin mi. Varsayılan açık. */
   showInsights: boolean;
+  /** Partnerle bugünkü ruh hâli ve belirtiler de paylaşılsın mı. Varsayılan kapalı. */
+  partnerShareMood: boolean;
   /** Döngü hatırlatmalarının saati (0–23). Premium; ücretsizde sabit saat kullanılır. */
   reminderHour: number;
   /** Her gün aynı saatte hap hatırlatması. Premium. */
@@ -59,6 +61,7 @@ const KEYS = {
   pillHour: "pillHour",
   devPremium: "devPremium",
   hideInsights: "hideInsights",
+  partnerShareMood: "partnerShareMood",
 } as const;
 
 function readNumber(value: string | undefined): number | null {
@@ -90,6 +93,7 @@ function loadSettings(): Settings {
     pillHour: readHour(raw[KEYS.pillHour], DEFAULT_PILL_HOUR),
     devPremium: raw[KEYS.devPremium] === "1",
     showInsights: raw[KEYS.hideInsights] !== "1",
+    partnerShareMood: raw[KEYS.partnerShareMood] === "1",
   };
 }
 
@@ -104,6 +108,7 @@ interface SettingsValue {
   setReminderSchedule: (schedule: Partial<ReminderSchedule>) => void;
   setDevPremium: (enabled: boolean) => void;
   setShowInsights: (show: boolean) => void;
+  setPartnerShareMood: (share: boolean) => void;
 }
 
 const SettingsContext = createContext<SettingsValue | null>(null);
@@ -162,6 +167,11 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     setSettings((current) => ({ ...current, showInsights: show }));
   }, []);
 
+  const setPartnerShareMood = useCallback((share: boolean) => {
+    writeSettingSync(KEYS.partnerShareMood, share ? "1" : null);
+    setSettings((current) => ({ ...current, partnerShareMood: share }));
+  }, []);
+
   const value = useMemo(
     () => ({
       settings,
@@ -174,6 +184,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       setReminderSchedule,
       setDevPremium,
       setShowInsights,
+      setPartnerShareMood,
     }),
     [
       settings,
@@ -186,6 +197,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       setReminderSchedule,
       setDevPremium,
       setShowInsights,
+      setPartnerShareMood,
     ],
   );
   return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>;

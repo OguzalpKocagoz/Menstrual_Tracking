@@ -8,6 +8,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { NightSky } from "@/components/night-sky";
 import { DEFAULT_THEME, PREMIUM_THEMES } from "@/core";
 import { AdsProvider } from "@/lib/ads";
+import { PartnerSync } from "@/lib/partner/hooks";
 import { usePremium } from "@/lib/premium";
 import { I18nProvider, useI18n } from "@/i18n";
 import { AppLockGate } from "@/lib/app-lock";
@@ -63,6 +64,7 @@ function Navigator() {
         <Stack.Screen name="gun/[date]" options={{ title: t.tabs.day }} />
         <Stack.Screen name="ayarlar" options={{ title: t.tabs.settings }} />
         <Stack.Screen name="tahmin" options={{ title: t.method.title }} />
+        <Stack.Screen name="partner" options={{ title: t.partner.title }} />
         <Stack.Screen name="premium" options={{ title: t.settings.premiumTitle, presentation: "modal" }} />
       </Stack>
     </NavigationThemeProvider>
@@ -89,6 +91,7 @@ function ThemedApp() {
         </AppLockGate>
       </View>
       {settings.disclaimerAccepted && <ReminderSync />}
+      {settings.disclaimerAccepted && <PartnerSync />}
     </ThemeProvider>
     </I18nProvider>
   );

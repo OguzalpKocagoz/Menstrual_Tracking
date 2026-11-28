@@ -1,0 +1,17 @@
+{
+  "name": "dongum-api",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "description": "Döngüm partner paylaşımı API'si (uçtan uca şifreli özetler; sunucu sağlık verisini okuyamaz).",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "pg": "8.16.3"
+  }
+}

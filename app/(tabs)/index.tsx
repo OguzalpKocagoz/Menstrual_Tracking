@@ -12,6 +12,8 @@ import { CycleRing } from "@/components/cycle-ring";
 import { PhaseStrip } from "@/components/phase-strip";
 import { Body, Button, Card, ErrorText, Heading, Loading, Screen } from "@/components/ui";
 import { useI18n, type Messages } from "@/i18n";
+import { PartnerSummary } from "@/components/partner-summary";
+import { usePartnerState, usePartnerView } from "@/lib/partner/hooks";
 import { useSettings } from "@/lib/settings";
 import {
   useClearPeriodEnd,
@@ -55,6 +57,8 @@ export default function TodayScreen() {
   const router = useRouter();
   const { t, format, errorText } = useI18n();
   const { settings } = useSettings();
+  const partnerState = usePartnerState();
+  const partnerView = usePartnerView(partnerState.data?.following === true);
   const today = useToday();
   const { data, isLoading, isRefetching, refetch, error } = useCycleData();
   const start = useStartPeriod();
@@ -144,6 +148,15 @@ export default function TodayScreen() {
           )}
           {window.highlyVariable && <Body muted>{t.today.variableNote}</Body>}
           <Button variant="link" label={t.today.howCalculated} onPress={() => router.push("/tahmin")} />
+        </Card>
+      )}
+
+      {/* Bu telefon bir partnerin döngüsünü izliyorsa özeti. */}
+      {partnerState.data?.following && partnerView.data && (
+        <Card>
+          <Heading>{t.partner.todayTitle}</Heading>
+          <PartnerSummary view={partnerView.data} />
+          <Button variant="link" label={t.partner.open} onPress={() => router.push("/partner")} />
         </Card>
       )}
 

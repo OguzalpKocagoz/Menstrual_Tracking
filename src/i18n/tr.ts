@@ -28,6 +28,7 @@ export const tr = {
   common: {
     appName: "Döngüm",
     cancel: "Vazgeç",
+    yes: "Evet",
     delete: "Sil",
     save: "Kaydet",
     saved: "Kaydedildi.",
@@ -226,6 +227,69 @@ export const tr = {
     thresholdsBody:
       "Yetişkinlerde normal döngü 24–38 gün, en kısa ile en uzun döngü farkı yaşa göre 7–9 gün, kanama en çok 8 gün kabul edilir (FIGO 2018). Gençlerde döngüler 21–45 gün arasında değişebilir (ACOG). Yaşını bilmediğimiz için gözlemler bu sınırların geniş tarafını kullanır, en az 3 döngü bekler ve tek bir aykırı döngüyle uyarı vermez.",
     sourcesTitle: "Kaynaklar",
+  },
+
+  partner: {
+    title: "Partner",
+    unavailable: "Partner paylaşımı yakında açılacak.",
+    intro:
+      "Döngünü partnerinle paylaş: partnerin kendi telefonundaki Döngüm'de döngü gününü, sıradaki adet aralığını ve doğurgan pencereni görür.",
+    privacyTitle: "Gizlilik",
+    privacyBody:
+      "Paylaşılan özet telefonunda şifrelenir; şifre anahtarı yalnızca davet kodunda bulunur. Sunucumuz verini okuyamaz. Notların, sıcaklığın ve kanama yoğunluğun asla paylaşılmaz. Bağlantıyı istediğin an koparabilirsin.",
+    ownerTitle: "Döngünü paylaş",
+    invite: "Partnerini davet et",
+    waiting: "Partnerinin daveti kabul etmesi bekleniyor.",
+    connected: "Partnerin bağlı. Özetin otomatik güncelleniyor.",
+    statusUnknown: "Bağlantı durumu şu an alınamıyor.",
+    sendInvite: "Davet kodunu gönder",
+    inviteMessage: (code: string) =>
+      `Döngüm'de döngümü seninle paylaşmak istiyorum. Uygulamada Ayarlar → Partner → "Davet kodum var" kısmına bu kodu yapıştır:\n\n${code}`,
+    inviteHint:
+      "Kodu yalnızca partnerine gönder: kodu alan biri özetini görebilir. Yeni davet oluşturursan eski kod geçersiz olur.",
+    newInvite: "Yeni davet kodu oluştur",
+    shareMood: "Bugünkü ruh hâlimi ve belirtilerimi de paylaş",
+    stop: "Paylaşımı durdur",
+    stopTitle: "Paylaşım durdurulsun mu?",
+    stopBody: "Partnerin artık döngünü göremez ve sunucudaki şifreli özet silinir.",
+    followTitle: "Partnerinin döngüsü",
+    joinPrompt: "Partnerin seninle bir davet kodu paylaştıysa buraya yapıştır.",
+    codeLabel: "Davet kodu",
+    join: "Bağlan",
+    leave: "Bağlantıdan ayrıl",
+    leaveTitle: "Bağlantıdan ayrılınsın mı?",
+    leaveBody: "Partnerinin döngüsünü artık göremezsin. Yeniden bağlanmak için yeni bir davet kodu gerekir.",
+    noSnapshot: "Partnerin henüz bir özet paylaşmadı.",
+    unreadable: "Bu özet daha yeni bir sürümden geliyor; görmek için uygulamayı güncelle.",
+    updated: (date: string) => `Son güncelleme: ${date}`,
+    cycleDay: (n: number) => `Döngünün ${n}. günü`,
+    onPeriod: "Şu an adet döneminde",
+    nextPeriod: "Sıradaki adet",
+    fertile: "Doğurgan pencere",
+    ovulation: "Tahmini yumurtlama: ",
+    mood: "Bugünkü ruh hâli: ",
+    symptoms: "Bugünkü belirtiler: ",
+    serverTitle: "Sunucudaki verilerim",
+    serverBody:
+      "Partner paylaşımı için sunucuda yalnızca anonim bir cihaz kimliği ve şifreli özet tutulur; ad, e-posta ya da okunabilir sağlık verisi yoktur.",
+    deleteServer: "Sunucudaki verilerimi sil",
+    deleteServerTitle: "Sunucudaki verilerin silinsin mi?",
+    deleteServerBody:
+      "Paylaşımlar ve bağlantılar sonlanır, sunucudaki şifreli veriler kalıcı olarak silinir. Telefondaki kayıtların etkilenmez.",
+    todayTitle: "Partnerin",
+    settingsHint: "Döngünü partnerinle şifreli olarak paylaş ya da partnerinin döngüsünü takip et.",
+    open: "Partner ayarları",
+    errors: {
+      notConfigured: "Partner paylaşımı yakında açılacak.",
+      network: "Sunucuya ulaşılamadı. İnternet bağlantını kontrol et.",
+      invalidInvite: "Davet kodu geçersiz ya da artık kullanılamıyor.",
+      alreadyJoined: "Bu davete başka bir telefon zaten bağlandı. Partnerinden yeni bir kod iste.",
+      ownInvite: "Kendi davet koduna bağlanamazsın.",
+      gone: "Bu paylaşım artık yok.",
+      unauthorized: "Oturum yenilenemedi. Biraz sonra tekrar dene.",
+      rateLimited: "Çok fazla deneme yapıldı. Biraz sonra tekrar dene.",
+      unknown: "Bir sorun oluştu. Biraz sonra tekrar dene.",
+    },
   },
 
   welcome: {

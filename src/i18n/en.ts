@@ -8,6 +8,7 @@ export const en: Messages = {
   common: {
     appName: "Döngüm",
     cancel: "Cancel",
+    yes: "Yes",
     delete: "Delete",
     save: "Save",
     saved: "Saved.",
@@ -195,6 +196,69 @@ export const en: Messages = {
     thresholdsBody:
       "In adults, a normal cycle is 24–38 days, the difference between the shortest and longest cycle is 7–9 days depending on age, and bleeding lasts at most 8 days (FIGO 2018). In teens cycles can range from 21 to 45 days (ACOG). Because we don't know your age, observations use the wider end of these ranges, wait for at least 3 cycles and never alert on a single unusual cycle.",
     sourcesTitle: "Sources",
+  },
+
+  partner: {
+    title: "Partner",
+    unavailable: "Partner sharing is coming soon.",
+    intro:
+      "Share your cycle with your partner: they see your cycle day, upcoming period range and fertile window in Döngüm on their own phone.",
+    privacyTitle: "Privacy",
+    privacyBody:
+      "The shared summary is encrypted on your phone; the key exists only in the invite code. Our server can't read your data. Your notes, temperature and flow are never shared. You can disconnect at any time.",
+    ownerTitle: "Share your cycle",
+    invite: "Invite your partner",
+    waiting: "Waiting for your partner to accept the invite.",
+    connected: "Your partner is connected. Your summary updates automatically.",
+    statusUnknown: "Can't check the connection right now.",
+    sendInvite: "Send invite code",
+    inviteMessage: (code) =>
+      `I'd like to share my cycle with you in Döngüm. In the app, go to Settings → Partner → "I have an invite code" and paste this code:\n\n${code}`,
+    inviteHint:
+      "Only send the code to your partner: anyone with the code could see your summary. Creating a new invite makes the old code invalid.",
+    newInvite: "Create a new invite code",
+    shareMood: "Also share today's mood and symptoms",
+    stop: "Stop sharing",
+    stopTitle: "Stop sharing?",
+    stopBody: "Your partner will no longer see your cycle and the encrypted summary on the server is deleted.",
+    followTitle: "Your partner's cycle",
+    joinPrompt: "If your partner sent you an invite code, paste it here.",
+    codeLabel: "Invite code",
+    join: "Connect",
+    leave: "Disconnect",
+    leaveTitle: "Disconnect?",
+    leaveBody: "You'll no longer see your partner's cycle. Reconnecting requires a new invite code.",
+    noSnapshot: "Your partner hasn't shared a summary yet.",
+    unreadable: "This summary comes from a newer version; update the app to see it.",
+    updated: (date) => `Last updated: ${date}`,
+    cycleDay: (n) => `Cycle day ${n}`,
+    onPeriod: "On their period now",
+    nextPeriod: "Next period",
+    fertile: "Fertile window",
+    ovulation: "Predicted ovulation: ",
+    mood: "Today's mood: ",
+    symptoms: "Today's symptoms: ",
+    serverTitle: "My data on the server",
+    serverBody:
+      "For partner sharing the server keeps only an anonymous device ID and the encrypted summary; no name, email or readable health data.",
+    deleteServer: "Delete my data on the server",
+    deleteServerTitle: "Delete your data on the server?",
+    deleteServerBody:
+      "Sharing and connections end and the encrypted data on the server is permanently deleted. Entries on your phone are not affected.",
+    todayTitle: "Your partner",
+    settingsHint: "Share your cycle with your partner, end-to-end encrypted, or follow your partner's cycle.",
+    open: "Partner settings",
+    errors: {
+      notConfigured: "Partner sharing is coming soon.",
+      network: "Couldn't reach the server. Check your internet connection.",
+      invalidInvite: "This invite code is invalid or no longer usable.",
+      alreadyJoined: "Another phone already used this invite. Ask your partner for a new code.",
+      ownInvite: "You can't connect to your own invite.",
+      gone: "This share no longer exists.",
+      unauthorized: "Couldn't refresh your session. Try again later.",
+      rateLimited: "Too many attempts. Try again in a little while.",
+      unknown: "Something went wrong. Try again later.",
+    },
   },
 
   welcome: {

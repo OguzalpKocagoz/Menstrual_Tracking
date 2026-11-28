@@ -117,7 +117,8 @@
         {
           "name": "Döngüm"
         }
-      ]
+      ],
+      "expo-secure-store"
     ],
     "extra": {
       "eas": {
