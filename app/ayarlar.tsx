@@ -9,6 +9,7 @@ import { authenticate, checkLockAvailability } from "@/lib/app-lock";
 import { pickBackup, shareBackup } from "@/lib/backup-file";
 import { useCycleData, useDeleteAllRecords, useRestoreBackup } from "@/lib/data";
 import { LOCALE_NAMES, LOCALES, useI18n, type LanguagePreference } from "@/i18n";
+import { isPartnerAvailable } from "@/lib/partner/api";
 import { PREMIUM_ENABLED, usePremium } from "@/lib/premium";
 import { DEFAULT_REMINDER_HOUR, REMINDER_HOURS } from "@/lib/reminder-plan";
 import { requestReminderPermission } from "@/lib/reminders";
@@ -172,11 +173,14 @@ export default function SettingsScreen() {
         </Card>
       )}
 
-      <Card>
-        <Heading>{t.partner.title}</Heading>
-        <Body muted>{t.partner.settingsHint}</Body>
-        <Button variant="secondary" label={t.partner.open} onPress={() => router.push("/partner")} />
-      </Card>
+      {/* Sunucu adresi tanımlı değilken partner hiç gösterilmez (mağaza: "yakında" özellik olmasın). */}
+      {isPartnerAvailable() && (
+        <Card>
+          <Heading>{t.partner.title}</Heading>
+          <Body muted>{t.partner.settingsHint}</Body>
+          <Button variant="secondary" label={t.partner.open} onPress={() => router.push("/partner")} />
+        </Card>
+      )}
 
       <Card>
         <Heading>{t.settings.theme}</Heading>

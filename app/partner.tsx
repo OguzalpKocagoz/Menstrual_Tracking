@@ -1,10 +1,10 @@
-import { useLocalSearchParams } from "expo-router";
+import { Redirect, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Alert, Share, Switch, Text, View } from "react-native";
 import { PartnerSummary } from "@/components/partner-summary";
 import { Body, Button, Card, ErrorText, Field, Heading, Loading, Screen } from "@/components/ui";
 import { useI18n, type Messages } from "@/i18n";
-import { PartnerError } from "@/lib/partner/api";
+import { isPartnerAvailable, PartnerError } from "@/lib/partner/api";
 import {
   useCreateInvite,
   useDeleteServerData,
@@ -43,20 +43,10 @@ export default function PartnerScreen() {
   const deleteServer = useDeleteServerData();
   const [code, setCode] = useState(typeof params.code === "string" ? params.code : "");
 
+  // Sunucu adresi tanımlı değilken ekran yoktur (ör. eski bir davet bağlantısıyla gelinirse).
+  if (!isPartnerAvailable()) return <Redirect href="/" />;
   if (state.isLoading || !state.data) return <Loading />;
-  const { available, inviteCode, connected, following } = state.data;
-
-  if (!available) {
-    return (
-      <Screen edges={[]}>
-        <Card>
-          <Heading>{t.partner.title}</Heading>
-          <Body>{t.partner.intro}</Body>
-          <Body muted>{t.partner.unavailable}</Body>
-        </Card>
-      </Screen>
-    );
-  }
+  const { inviteCode, connected, following } = state.data;
 
   const confirm = (title: string, body: string, run: () => void) =>
     Alert.alert(title, body, [
