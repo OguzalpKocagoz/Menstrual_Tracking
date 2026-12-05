@@ -234,10 +234,17 @@ export function getPhaseForDate(
 
   const cycleDay = daysBetween(cycle.startDate, date) + 1;
 
-  // Bitiş işaretlenmişse gerçek süre, değilse ortalama kullanılır.
+  // Bitiş işaretlenmişse gerçek süre kullanılır. İşaretlenmemişse en az
+  // ortalama kadar sürdüğü varsayılır; ortalamayı aşıp hâlâ açıksa (ör. "bitti"
+  // geri alındıysa) `isPeriodDay` ile aynı üst sınıra kadar sürüyor sayılır —
+  // yoksa ekran "adet sürüyor" derken faz "foliküler" görünürdü.
   const periodLength = cycle.periodEndDate
     ? daysBetween(cycle.startDate, cycle.periodEndDate) + 1
-    : Math.max(1, Math.round(stats.averagePeriodLength));
+    : Math.max(
+        1,
+        Math.round(stats.averagePeriodLength),
+        daysBetween(cycle.startDate, getPeriodEndBoundary(cycle, date)) + 1,
+      );
 
   return getPhaseForCycleDay(cycleDay, resolveCycleLength(stats), periodLength);
 }

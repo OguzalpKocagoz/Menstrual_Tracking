@@ -192,6 +192,20 @@ describe("faz belirleme", () => {
     expect(getPhaseForDate("2026-07-20", REGULAR_CYCLES, stats)).toBe("luteal");
   });
 
+  it("ortalamayı aşan ama bitmemiş regli adet fazı sayar (bitti geri alındıysa)", () => {
+    // Ortalama regl süresinden uzun süren, bitişi işaretlenmemiş dönem:
+    // ekran "adet sürüyor" derken faz da adet fazı olmalı.
+    const open: Cycle[] = [
+      ...REGULAR_CYCLES.slice(0, -1),
+      { ...REGULAR_CYCLES[REGULAR_CYCLES.length - 1]!, periodEndDate: null },
+    ];
+    const last = open[open.length - 1]!;
+    const day7 = addDays(last.startDate, 6);
+    const overview = buildCycleOverview(open, day7);
+    expect(overview.isOnPeriod).toBe(true);
+    expect(overview.phase).toBe("menstrual");
+  });
+
   it("ilk kayıttan önceki tarihe faz atamaz", () => {
     expect(getPhaseForDate("2026-01-01", REGULAR_CYCLES, stats)).toBeNull();
   });
