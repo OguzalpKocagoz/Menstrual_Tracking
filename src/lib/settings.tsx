@@ -25,6 +25,10 @@ export interface Settings {
   reminderPeriodDays: number | null;
   /** Doğurgan dönemin ilk günü hatırlatılsın mı. */
   reminderFertile: boolean;
+  /** Bildirim metni nötr olsun mu (adet/doğurganlık yazmasın). Varsayılan kapalı: açık metin. */
+  discreetReminders: boolean;
+  /** Hatırlatma izni bir kez otomatik soruldu mu. */
+  remindersPrompted: boolean;
   /** Döngü gözlemleri (klinik sınır karşılaştırması) gösterilsin mi. Varsayılan açık. */
   showInsights: boolean;
   /** Partnerle bugünkü ruh hâli ve belirtiler de paylaşılsın mı. Varsayılan kapalı. */
@@ -56,6 +60,8 @@ const KEYS = {
   appLockEnabled: "appLockEnabled",
   reminderPeriodDays: "reminderPeriodDays",
   reminderFertile: "reminderFertile",
+  discreetReminders: "discreetReminders",
+  remindersPrompted: "remindersPrompted",
   reminderHour: "reminderHour",
   pillReminder: "pillReminder",
   pillHour: "pillHour",
@@ -88,6 +94,8 @@ function loadSettings(): Settings {
     appLockEnabled: raw[KEYS.appLockEnabled] === "1",
     reminderPeriodDays: readNumber(raw[KEYS.reminderPeriodDays]),
     reminderFertile: raw[KEYS.reminderFertile] === "1",
+    discreetReminders: raw[KEYS.discreetReminders] === "1",
+    remindersPrompted: raw[KEYS.remindersPrompted] === "1",
     reminderHour: readHour(raw[KEYS.reminderHour], DEFAULT_REMINDER_HOUR),
     pillReminder: raw[KEYS.pillReminder] === "1",
     pillHour: readHour(raw[KEYS.pillHour], DEFAULT_PILL_HOUR),
@@ -106,6 +114,8 @@ interface SettingsValue {
   setAppLock: (enabled: boolean) => void;
   setReminders: (periodDays: number | null, fertile: boolean) => void;
   setReminderSchedule: (schedule: Partial<ReminderSchedule>) => void;
+  setDiscreetReminders: (discreet: boolean) => void;
+  markRemindersPrompted: () => void;
   setDevPremium: (enabled: boolean) => void;
   setShowInsights: (show: boolean) => void;
   setPartnerShareMood: (share: boolean) => void;
@@ -157,6 +167,16 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     setSettings((current) => ({ ...current, ...schedule }));
   }, []);
 
+  const setDiscreetReminders = useCallback((discreet: boolean) => {
+    writeSettingSync(KEYS.discreetReminders, discreet ? "1" : null);
+    setSettings((current) => ({ ...current, discreetReminders: discreet }));
+  }, []);
+
+  const markRemindersPrompted = useCallback(() => {
+    writeSettingSync(KEYS.remindersPrompted, "1");
+    setSettings((current) => ({ ...current, remindersPrompted: true }));
+  }, []);
+
   const setDevPremium = useCallback((enabled: boolean) => {
     writeSettingSync(KEYS.devPremium, enabled ? "1" : null);
     setSettings((current) => ({ ...current, devPremium: enabled }));
@@ -182,6 +202,8 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       setAppLock,
       setReminders,
       setReminderSchedule,
+      setDiscreetReminders,
+      markRemindersPrompted,
       setDevPremium,
       setShowInsights,
       setPartnerShareMood,
@@ -195,6 +217,8 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       setAppLock,
       setReminders,
       setReminderSchedule,
+      setDiscreetReminders,
+      markRemindersPrompted,
       setDevPremium,
       setShowInsights,
       setPartnerShareMood,

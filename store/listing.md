@@ -42,7 +42,7 @@ NELER YAPABİLİRSİN
 • Döngü uzunluğu, düzenlilik ve geçmiş istatistiklerini incele
 • Adetinden önce ve doğurgan dönem başlarken, istediğin saatte hatırlatma al
 • Günlük hap hatırlatması kur
-• Hatırlatmalar kilit ekranında bile gizli kalsın diye nötr metinlerle gelir
+• Hatırlatmaların metnini tek dokunuşla gizleyebilirsin; kilit ekranında kimse bir şey anlamaz
 • Gül, Lavanta, Okyanus, Orman ve Aurora temaları; her temanın kendi kayan şekilleri
 • Türkçe ve İngilizce
 
@@ -84,7 +84,7 @@ WHAT YOU CAN DO
 • Explore cycle length, regularity and history
 • Get reminders before your period and when your fertile window starts, at the time you choose
 • Set a daily pill reminder
-• Reminders use neutral wording so nothing personal shows on your lock screen
+• Hide reminder text with one tap so nothing personal shows on your lock screen
 • Rose, Lavender, Ocean, Forest and Aurora themes, each with its own drifting shapes
 • English and Turkish
 

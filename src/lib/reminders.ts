@@ -6,9 +6,9 @@ import type { PlannedReminder, ReminderKind } from "./reminder-plan";
 /**
  * Yerel bildirimler. Sunucu ve push yok: hatırlatmalar telefonda zamanlanır.
  *
- * Metinler bilerek nötr: bildirim kilit ekranında ve başkalarının görebileceği
- * yerlerde çıkar; "adet" ya da "doğurgan" kelimesi sağlık bilgisini açık eder.
- * Kanal da kilit ekranında içeriği gizleyecek şekilde (PRIVATE) açılır.
+ * Metinler varsayılan olarak açıktır ("Adetine 2 gün kaldı"); kullanıcı
+ * "Bildirim metnini gizle"yi açarsa nötr metinler gelir. Android kanalı
+ * kilit ekranında içeriği gizleyecek şekilde (PRIVATE) açılır.
  */
 
 const CHANNEL_ID = "hatirlatmalar";

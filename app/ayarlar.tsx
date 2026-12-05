@@ -54,6 +54,7 @@ export default function SettingsScreen() {
     setAppLock,
     setReminders,
     setReminderSchedule,
+    setDiscreetReminders,
     setDevPremium,
     setShowInsights,
   } = useSettings();
@@ -381,6 +382,7 @@ export default function SettingsScreen() {
           <Button variant="link" label={`🔒 ${t.settings.premiumLocked}`} onPress={openPremium} />
         )}
 
+        <ToggleRow label={t.settings.discreet} value={settings.discreetReminders} onChange={setDiscreetReminders} />
         <Body muted>{t.settings.remindersHint}</Body>
         <ErrorText message={reminderError} />
       </Card>

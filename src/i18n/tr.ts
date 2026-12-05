@@ -432,7 +432,8 @@ export const tr = {
     off: "Kapalı",
     fertileStart: "Doğurgan dönem başlarken",
     remindersHint:
-      "Kilit ekranında görünebilecekleri için bildirim metinleri bilerek genel tutulur; adet ya da doğurganlık yazmaz.",
+      "Bildirimler kilit ekranında görünebilir. Başkalarının görmesini istemiyorsan metni gizle: bildirim adet ya da doğurganlık yazmaz.",
+    discreet: "Bildirim metnini gizle",
     reminderTime: "Bildirim saati",
     reminderTimeFree: (time: string) => `Ücretsiz sürümde saat sabit: ${time}`,
     pill: "Günlük hap hatırlatması",
@@ -469,15 +470,17 @@ export const tr = {
   },
 
   /**
-   * Bildirim metinleri bilerek nötr: kilit ekranında ve başkalarının
-   * görebileceği yerlerde çıkar; "adet" ya da "doğurgan" kelimesi sağlık
-   * bilgisini açık eder.
+   * Bildirim metinleri. Varsayılan açık metindir ("Adetine 2 gün kaldı");
+   * kullanıcı "Bildirim metnini gizle"yi açarsa nötr metinler kullanılır —
+   * kilit ekranında "adet" ya da "doğurgan" kelimesi sağlık bilgisini açık eder.
    */
   notifications: {
     channel: "Hatırlatmalar",
     period: "Takviminde yaklaşan bir gün var.",
     fertile: "Takviminde bugün yeni bir dönem başlıyor.",
     pill: "Günlük hatırlatma zamanı.",
+    periodSoon: (days: number) => `Adetine ${days} gün kaldı (tahmini).`,
+    fertileToday: "Doğurgan dönemin bugün başlıyor (tahmini).",
   },
 
   premium: {

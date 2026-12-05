@@ -401,7 +401,8 @@ export const en: Messages = {
     off: "Off",
     fertileStart: "When the fertile window starts",
     remindersHint:
-      "Because reminders can appear on the lock screen, their text is deliberately vague and never mentions periods or fertility.",
+      "Reminders can appear on the lock screen. If you don't want others to see them, hide the text: reminders then never mention periods or fertility.",
+    discreet: "Hide reminder text",
     reminderTime: "Reminder time",
     reminderTimeFree: (time) => `Fixed at ${time} in the free version.`,
     pill: "Daily pill reminder",
@@ -442,6 +443,8 @@ export const en: Messages = {
     period: "There's an upcoming day in your calendar.",
     fertile: "Something new starts in your calendar today.",
     pill: "Time for your daily reminder.",
+    periodSoon: (days) => `Your period is due in ${plural(days, "day", "days")} (estimate).`,
+    fertileToday: "Your fertile window starts today (estimate).",
   },
 
   premium: {

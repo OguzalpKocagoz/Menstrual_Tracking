@@ -2,8 +2,8 @@ import { useEffect } from "react";
 import { useI18n } from "@/i18n";
 import { useCycleData, useToday } from "./data";
 import { usePremium } from "./premium";
-import { DEFAULT_REMINDER_HOUR, planReminders } from "./reminder-plan";
-import { syncReminders } from "./reminders";
+import { DEFAULT_PERIOD_REMINDER_DAYS, DEFAULT_REMINDER_HOUR, planReminders } from "./reminder-plan";
+import { requestReminderPermission, syncReminders } from "./reminders";
 import { useSettings } from "./settings";
 
 /**
@@ -12,12 +12,27 @@ import { useSettings } from "./settings";
  * Ekranda bir şey çizmez.
  */
 export function ReminderSync() {
-  const { settings } = useSettings();
+  const { settings, setReminders, markRemindersPrompted } = useSettings();
   const { data } = useCycleData();
   const today = useToday();
   const { t } = useI18n();
   const { featuresUnlocked } = usePremium();
-  const { reminderPeriodDays, reminderFertile } = settings;
+  const { reminderPeriodDays, reminderFertile, discreetReminders, remindersPrompted } = settings;
+  const hasCycles = (data?.cycles.length ?? 0) > 0;
+
+  // İlk döngü kaydından sonra bildirim izni bir kez otomatik istenir; verilirse
+  // "adetten 2 gün önce" hatırlatması açılır. Kullanıcı daha önce bir
+  // hatırlatma seçtiyse onun seçimine dokunulmaz. Reddederse bir daha sorulmaz.
+  useEffect(() => {
+    if (remindersPrompted || !hasCycles) return;
+    markRemindersPrompted();
+    requestReminderPermission(t.notifications.channel)
+      .then((granted) => {
+        if (granted && reminderPeriodDays === null) setReminders(DEFAULT_PERIOD_REMINDER_DAYS, reminderFertile);
+      })
+      .catch(() => {});
+  }, [remindersPrompted, hasCycles, markRemindersPrompted, setReminders, reminderPeriodDays, reminderFertile, t]);
+
   // Saat seçimi ve hap hatırlatması premium: abonelik bitince sessizce
   // ücretsiz davranışa döner (sabit saat, hap yok), kayıtlı tercih silinmez.
   const hour = featuresUnlocked ? settings.reminderHour : DEFAULT_REMINDER_HOUR;
@@ -37,11 +52,17 @@ export function ReminderSync() {
       {
         title: t.common.appName,
         channel: t.notifications.channel,
-        body: { period: t.notifications.period, fertile: t.notifications.fertile, pill: t.notifications.pill },
+        body: discreetReminders
+          ? { period: t.notifications.period, fertile: t.notifications.fertile, pill: t.notifications.pill }
+          : {
+              period: t.notifications.periodSoon(reminderPeriodDays ?? DEFAULT_PERIOD_REMINDER_DAYS),
+              fertile: t.notifications.fertileToday,
+              pill: t.notifications.pill,
+            },
       },
     ).catch(() => {});
     // Dil değişince zamanlanmış bildirimler de yeni dilde yeniden kurulur.
-  }, [data, today, reminderPeriodDays, reminderFertile, hour, pillHour, t]);
+  }, [data, today, reminderPeriodDays, reminderFertile, discreetReminders, hour, pillHour, t]);
 
   return null;
 }

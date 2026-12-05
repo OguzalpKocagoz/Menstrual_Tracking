@@ -23,6 +23,8 @@ export interface ReminderOptions {
 
 /** Ücretsiz sürümde hatırlatmaların sabit saati; premium kendi saatini seçer. */
 export const DEFAULT_REMINDER_HOUR = 9;
+/** İzin ilk kez otomatik verildiğinde adetten kaç gün önce hatırlatılır. */
+export const DEFAULT_PERIOD_REMINDER_DAYS = 2;
 export const DEFAULT_PILL_HOUR = 21;
 /** Seçilebilecek saatler. Dakika yok: az ama anlaşılır seçenek. */
 export const REMINDER_HOURS: readonly number[] = [7, 8, 9, 12, 18, 20, 21, 22];
