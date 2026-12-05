@@ -1,15 +1,33 @@
 import { describe, expect, it } from "vitest";
 import { UserError } from "@/core";
+import { ar } from "./ar";
+import { de } from "./de";
 import { en } from "./en";
-import { createFormatters, describeError, resolveLocale } from "./format";
+import { enGB } from "./en-gb";
+import { es } from "./es";
+import { createFormatters, describeError, formatDecimal, LOCALES, resolveLocale } from "./format";
+import { fr } from "./fr";
+import { it as itMessages } from "./it";
+import { ptBR } from "./pt-br";
 import { tr } from "./tr";
 
+const ALL = { tr, en, "en-GB": enGB, es, "pt-BR": ptBR, de, fr, it: itMessages, ar };
+
 describe("resolveLocale", () => {
-  it("otomatikte telefon Türkçe ise Türkçe, diğer her dilde İngilizce", () => {
+  it("otomatikte desteklenen telefon dilini, diğer dillerde İngilizceyi seçer", () => {
     expect(resolveLocale("auto", "tr")).toBe("tr");
     expect(resolveLocale("auto", "en")).toBe("en");
-    expect(resolveLocale("auto", "de")).toBe("en");
+    expect(resolveLocale("auto", "de")).toBe("de");
+    expect(resolveLocale("auto", "ar")).toBe("ar");
+    expect(resolveLocale("auto", "ja")).toBe("en");
     expect(resolveLocale("auto", null)).toBe("en");
+  });
+
+  it("bölgeye göre İngiliz İngilizcesi, Portekizcede Brezilya", () => {
+    expect(resolveLocale("auto", "en", "GB")).toBe("en-GB");
+    expect(resolveLocale("auto", "en", "AU")).toBe("en-GB");
+    expect(resolveLocale("auto", "en", "US")).toBe("en");
+    expect(resolveLocale("auto", "pt", "PT")).toBe("pt-BR");
   });
 
   it("elle seçilen dil telefon dilini ezer", () => {
@@ -53,6 +71,36 @@ describe("tarih biçimleri", () => {
   });
 });
 
+describe("diğer diller", () => {
+  it("tarih biçimleri", () => {
+    expect(createFormatters(enGB).date("2026-11-26")).toBe("26 November 2026");
+    expect(createFormatters(de).date("2026-11-26")).toBe("26. November 2026");
+    expect(createFormatters(es).month(2026, 2)).toBe("Febrero de 2026");
+    expect(createFormatters(fr).shortDate("2026-07-01")).toBe("1er juil.");
+  });
+
+  it("Arapça sayı biçimleri", () => {
+    expect([1, 2, 3, 10, 11, 100].map(ar.common.days)).toEqual([
+      "يوم واحد",
+      "يومان",
+      "3 أيام",
+      "10 أيام",
+      "11 يومًا",
+      "100 يوم",
+    ]);
+  });
+
+  it("ondalık ayracı dile göre", () => {
+    expect(formatDecimal(1.84, "tr")).toBe("1,8");
+    expect(formatDecimal(1.84, "en")).toBe("1.8");
+    expect(formatDecimal(2, "de")).toBe("2");
+  });
+
+  it("her dilin bir sözlüğü var", () => {
+    expect(Object.keys(ALL).sort()).toEqual([...LOCALES].sort());
+  });
+});
+
 describe("describeError", () => {
   it("kullanıcı hatasını seçili dilde, parametreleriyle yazar", () => {
     const error = new UserError("lengthRange", { field: "periodLength", min: 1, max: 12 });
@@ -71,7 +119,7 @@ describe("describeError", () => {
 });
 
 describe("sözlükler", () => {
-  it("İngilizce sözlükte boş metin yok", () => {
+  it("hiçbir sözlükte boş metin yok", () => {
     const empty: string[] = [];
     const walk = (value: unknown, path: string) => {
       if (typeof value === "string" && value.trim() === "") empty.push(path);
@@ -79,7 +127,7 @@ describe("sözlükler", () => {
         for (const [key, child] of Object.entries(value)) walk(child, `${path}.${key}`);
       }
     };
-    walk(en, "en");
+    for (const [name, messages] of Object.entries(ALL)) walk(messages, name);
     expect(empty).toEqual([]);
   });
 });

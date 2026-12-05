@@ -6,22 +6,69 @@ import type { Messages } from "./tr";
  * Node'da test edilebilsinler diye sağlayıcıdan (`index.tsx`) ayrı duruyorlar.
  */
 
-export type Locale = "tr" | "en";
+export type Locale = "tr" | "en" | "en-GB" | "es" | "pt-BR" | "de" | "fr" | "it" | "ar";
 export type LanguagePreference = "auto" | Locale;
 
-export const LOCALES: readonly Locale[] = ["tr", "en"];
+export const LOCALES: readonly Locale[] = ["tr", "en", "en-GB", "es", "pt-BR", "de", "fr", "it", "ar"];
 
 /** Dil adları her dilde kendi dilinde yazılır; kullanıcı dilini tanıyabilsin. */
-export const LOCALE_NAMES: Record<Locale, string> = { tr: "Türkçe", en: "English" };
+export const LOCALE_NAMES: Record<Locale, string> = {
+  tr: "Türkçe",
+  en: "English (US)",
+  "en-GB": "English (UK)",
+  es: "Español",
+  "pt-BR": "Português (Brasil)",
+  de: "Deutsch",
+  fr: "Français",
+  it: "Italiano",
+  ar: "العربية",
+};
+
+/** Sağdan sola yazılan diller; ekran düzeni de aynalanır. */
+export const RTL_LOCALES: ReadonlySet<Locale> = new Set<Locale>(["ar"]);
+
+/** Ondalık ayracı virgül olan diller ("1,8"). */
+const DECIMAL_COMMA: ReadonlySet<Locale> = new Set<Locale>(["tr", "es", "pt-BR", "de", "fr", "it"]);
+
+/** İngiliz yazımı ve gün-ay tarih sırası kullanan bölgeler. */
+const BRITISH_REGIONS = new Set(["GB", "IE", "AU", "NZ", "ZA", "IN"]);
 
 export function isLanguagePreference(value: unknown): value is LanguagePreference {
-  return value === "auto" || value === "tr" || value === "en";
+  return value === "auto" || (LOCALES as readonly unknown[]).includes(value);
 }
 
-/** Telefon dili Türkçe değilse İngilizce: en geniş kitleye hitap eden dil. */
-export function resolveLocale(preference: LanguagePreference, deviceLanguage: string | null): Locale {
+/**
+ * "auto" telefonun dilini izler. Desteklenmeyen bir dilde İngilizce: en geniş
+ * kitleye hitap eden dil. İngilizce telefonlarda bölge İngiltere/İrlanda/
+ * Avustralya gibi bir yerse İngiliz İngilizcesi; Portekizce her zaman Brezilya.
+ */
+export function resolveLocale(
+  preference: LanguagePreference,
+  deviceLanguage: string | null,
+  deviceRegion: string | null = null,
+): Locale {
   if (preference !== "auto") return preference;
-  return deviceLanguage === "tr" ? "tr" : "en";
+  switch (deviceLanguage) {
+    case "tr":
+    case "es":
+    case "de":
+    case "fr":
+    case "it":
+    case "ar":
+      return deviceLanguage;
+    case "pt":
+      return "pt-BR";
+    case "en":
+      return deviceRegion && BRITISH_REGIONS.has(deviceRegion) ? "en-GB" : "en";
+    default:
+      return "en";
+  }
+}
+
+/** Bir ondalık, dile göre ayraçla: "1,8" / "1.8". */
+export function formatDecimal(value: number, locale: Locale): string {
+  const text = (Math.round(value * 10) / 10).toFixed(1).replace(/\.0$/, "");
+  return DECIMAL_COMMA.has(locale) ? text.replace(".", ",") : text;
 }
 
 export interface Formatters {

@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { Text, View } from "react-native";
 import { buildCycleOverview, computePredictionAccuracy, getPredictionWindow, RECENT_CYCLE_SAMPLE_SIZE } from "@/core";
 import { Body, Card, Heading, Loading, Screen } from "@/components/ui";
-import { useI18n } from "@/i18n";
+import { formatDecimal, useI18n } from "@/i18n";
 import { useCycleData, useToday } from "@/lib/data";
 import { useTheme } from "@/lib/theme";
 
@@ -22,12 +22,6 @@ const SOURCES = [
   "Bull JR, Rowland SP, Scherwitzl EB, et al. Real-world menstrual cycle characteristics of more than 600,000 menstrual cycles. NPJ Digit Med. 2019;2:83.",
   "Wilcox AJ, Weinberg CR, Baird DD. Timing of sexual intercourse in relation to ovulation. N Engl J Med. 1995;333(23):1517–1521.",
 ];
-
-/** Bir ondalık, dile göre ayraçla: "1,8" / "1.8". */
-function formatNumber(value: number, locale: "tr" | "en"): string {
-  const text = (Math.round(value * 10) / 10).toFixed(1).replace(/\.0$/, "");
-  return locale === "tr" ? text.replace(".", ",") : text;
-}
 
 function Row({ label, value }: { label: string; value: string }) {
   const { palette } = useTheme();
@@ -82,7 +76,7 @@ export default function MethodScreen() {
                 value={`${stats.shortestCycleLength}–${days(stats.longestCycleLength)}`}
               />
             )}
-            <Row label={t.method.variation} value={`±${formatNumber(stats.cycleLengthVariation, locale)}`} />
+            <Row label={t.method.variation} value={`±${formatDecimal(stats.cycleLengthVariation, locale)}`} />
           </>
         )}
         {confidence && window && (
@@ -94,13 +88,13 @@ export default function MethodScreen() {
         <Heading>{t.method.accuracyTitle}</Heading>
         {accuracy.sampleCount >= 2 && accuracy.meanAbsoluteError !== null ? (
           <>
-            <Body>{t.method.accuracyBody(accuracy.sampleCount, formatNumber(accuracy.meanAbsoluteError, locale))}</Body>
+            <Body>{t.method.accuracyBody(accuracy.sampleCount, formatDecimal(accuracy.meanAbsoluteError, locale))}</Body>
             {/* Yalnızca belirgin bir kayma varsa söylenir; yarım günlük fark gürültüdür. */}
             {accuracy.bias !== null && accuracy.bias >= 1 && (
-              <Body muted>{t.method.biasLate(formatNumber(accuracy.bias, locale))}</Body>
+              <Body muted>{t.method.biasLate(formatDecimal(accuracy.bias, locale))}</Body>
             )}
             {accuracy.bias !== null && accuracy.bias <= -1 && (
-              <Body muted>{t.method.biasEarly(formatNumber(-accuracy.bias, locale))}</Body>
+              <Body muted>{t.method.biasEarly(formatDecimal(-accuracy.bias, locale))}</Body>
             )}
           </>
         ) : (

@@ -57,9 +57,12 @@ function Navigator() {
           headerTintColor: palette.text,
           headerShadowVisible: false,
           contentStyle: { backgroundColor: "transparent" },
+          // iOS geri düğmesi önceki ekranın adını yazar; yalnızca ok gösterilsin.
+          headerBackButtonDisplayMode: "minimal",
         }}
       >
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        {/* Başlık verilmezse iOS geri düğmesinde/erişilebilirlikte klasör adı "(tabs)" görünür. */}
+        <Stack.Screen name="(tabs)" options={{ headerShown: false, title: t.common.appName }} />
         <Stack.Screen name="hosgeldin" options={{ headerShown: false }} />
         <Stack.Screen name="gun/[date]" options={{ title: t.tabs.day }} />
         <Stack.Screen name="ayarlar" options={{ title: t.tabs.settings }} />

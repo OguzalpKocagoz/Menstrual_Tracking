@@ -411,6 +411,9 @@ export const tr = {
     language: "Dil",
     languageAuto: "Otomatik",
     languageAutoHint: "Otomatik seçiliyken telefonunun dili kullanılır.",
+    directionTitle: "Uygulamayı yeniden aç",
+    directionBody:
+      "Ekran düzeninin yönü (sağdan sola / soldan sağa) uygulamayı kapatıp yeniden açınca değişecek.",
     insights: "Döngü gözlemleri",
     insightsToggle: "Gözlemleri göster",
     insightsHint:

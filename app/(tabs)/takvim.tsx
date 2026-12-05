@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import { useMemo, useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { I18nManager, Pressable, StyleSheet, Text, View } from "react-native";
 import {
   addMonths,
   buildDayMarkers,
@@ -62,11 +62,12 @@ export default function CalendarScreen() {
   return (
     <Screen onRefresh={refetch} refreshing={isRefetching} edges={[]} footer={<AdBanner />}>
       <Row style={{ justifyContent: "space-between" }}>
-        <Button variant="secondary" label="‹" onPress={() => move(-1)} />
+        {/* Sağdan sola düzende satır aynalanır; oklar da dışarıyı göstersin. */}
+        <Button variant="secondary" label={I18nManager.isRTL ? "›" : "‹"} onPress={() => move(-1)} />
         <Text style={{ color: palette.text, fontSize: 18, fontWeight: "700" }}>
           {format.month(month.year, month.month)}
         </Text>
-        <Button variant="secondary" label="›" onPress={() => move(1)} />
+        <Button variant="secondary" label={I18nManager.isRTL ? "‹" : "›"} onPress={() => move(1)} />
       </Row>
 
       <Card style={{ padding: 10, gap: 6 }}>

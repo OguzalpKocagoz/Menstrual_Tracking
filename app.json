@@ -81,10 +81,11 @@
       [
         "expo-localization",
         {
-          "supportedLocales": [
-            "tr",
-            "en"
-          ]
+          "supportedLocales": {
+            "ios": ["tr", "en", "en-GB", "es", "pt-BR", "de", "fr", "it", "ar"],
+            "android": ["tr", "en", "en-GB", "es", "pt-BR", "de", "fr", "it", "ar"]
+          },
+          "supportsRTL": true
         }
       ],
       [

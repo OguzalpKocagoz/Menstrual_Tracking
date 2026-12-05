@@ -380,6 +380,9 @@ export const en: Messages = {
     language: "Language",
     languageAuto: "Automatic",
     languageAutoHint: "When set to automatic, your phone's language is used.",
+    directionTitle: "Reopen the app",
+    directionBody:
+      "The layout direction (right-to-left / left-to-right) will change after you close and reopen the app.",
     insights: "Cycle observations",
     insightsToggle: "Show observations",
     insightsHint:
