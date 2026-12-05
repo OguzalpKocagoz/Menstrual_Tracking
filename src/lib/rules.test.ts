@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Cycle } from "@/core";
 import {
+  assertNoOverlap,
   assertPeriodRange,
   assertStartDate,
   capturePrediction,
@@ -31,6 +32,22 @@ describe("capturePrediction", () => {
   it("geçmiş yoksa ya da kayıt geriye dönük toplu girişse tahmin yazmaz", () => {
     expect(capturePrediction([], "2026-09-24", "2026-09-24")).toBeNull();
     expect(capturePrediction(history, "2026-09-24", "2026-11-26")).toBeNull();
+  });
+});
+
+describe("geçmiş regl çakışması", () => {
+  const ended = { ...cycle("2026-09-01"), periodEndDate: "2026-09-05" };
+  const open = cycle("2026-10-01");
+
+  it("kayıtlı reglin günleriyle çakışan aralığı reddeder", () => {
+    expect(() => assertNoOverlap("2026-08-30", "2026-09-01", [ended])).toThrow(/periodOverlap/);
+    expect(() => assertNoOverlap("2026-09-03", "2026-09-04", [ended])).toThrow(/periodOverlap/);
+    expect(() => assertNoOverlap("2026-09-30", "2026-10-02", [open])).toThrow(/periodOverlap/);
+  });
+
+  it("çakışmayan aralığı kabul eder", () => {
+    expect(() => assertNoOverlap("2026-08-01", "2026-08-05", [ended, open])).not.toThrow();
+    expect(() => assertNoOverlap("2026-09-06", "2026-09-08", [ended, open])).not.toThrow();
   });
 });
 

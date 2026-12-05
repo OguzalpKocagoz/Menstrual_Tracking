@@ -50,6 +50,7 @@ export const en: Messages = {
     invalidMood: "Invalid mood.",
     temperatureRange: "Temperature must be between 34 and 43 °C.",
     invalidBackup: "This file isn't a valid Döngüm backup or it's damaged. Your entries were not changed.",
+    periodOverlap: "These dates overlap with another period you've logged.",
     lengthRange: (field, min, max) =>
       `${field === "cycleLength" ? "Cycle length" : "Period length"} must be between ${min} and ${max} days.`,
   },
@@ -307,6 +308,7 @@ export const en: Messages = {
     temperatureLine: (value) => `Basal temperature: ${value} °C`,
     noLog: "Nothing logged today.",
     addLog: "Add entry",
+    addPastHint: "Adding your past periods makes predictions more accurate right away.",
   },
 
   calendar: {
@@ -364,6 +366,7 @@ export const en: Messages = {
     endHere: "Set this as the last day",
     startHere: "My period started this day",
     deleteStart: "Delete the period start on this day",
+    deletePeriod: "Delete this period",
     deleteTitle: "Delete cycle",
     deleteBody: "Delete the period start logged on this day?",
     flow: "Flow",
@@ -433,6 +436,18 @@ export const en: Messages = {
     importDone: (cycles, logs) => `Restored ${cycles} cycles and ${logs} daily entries.`,
     deleteAll: "Delete all entries",
     deleteAllBody: "All cycle and daily entries on this phone will be permanently deleted. This can't be undone.",
+  },
+
+  pastPeriod: {
+    title: "Add a past period",
+    intro:
+      "Add periods you remember. Tap the day it started, then the day it ended. For a one-day period, tap the same day twice.",
+    pickStart: "Tap the day it started.",
+    pickEnd: "Now tap the day it ended.",
+    save: "Save",
+    saved: "Added. You can add another one if you like.",
+    existing: "Logged period",
+    selected: "Selected",
   },
 
   lock: {

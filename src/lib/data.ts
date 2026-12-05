@@ -58,6 +58,10 @@ export function useStartPeriod() {
   return useInvalidatingMutation((date: string) => store.startPeriod(date));
 }
 
+export function useAddPastPeriod() {
+  return useInvalidatingMutation((args: { start: string; end: string }) => store.addPastPeriod(args.start, args.end));
+}
+
 export function useEndPeriod() {
   return useInvalidatingMutation((args: { date: string; cycleId?: string }) =>
     store.endPeriod(args.date, args.cycleId),

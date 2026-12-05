@@ -67,8 +67,8 @@ export default function DayScreen() {
 
   const isFuture = date > today;
 
-  function confirmDeleteCycle(id: string) {
-    Alert.alert(t.day.deleteTitle, t.day.deleteBody, [
+  function confirmDeleteCycle(id: string, body: string = t.day.deleteBody) {
+    Alert.alert(t.day.deleteTitle, body, [
       { text: t.common.cancel, style: "cancel" },
       { text: t.common.delete, style: "destructive", onPress: () => removeCycle.mutate(id) },
     ]);
@@ -105,12 +105,20 @@ export default function DayScreen() {
               onPress={() => start.mutate(date)}
             />
           )}
-          {startingCycle && (
+          {startingCycle ? (
             <Button
               variant="link"
               label={t.day.deleteStart}
               onPress={() => confirmDeleteCycle(startingCycle.id)}
             />
+          ) : (
+            periodCycle && (
+              <Button
+                variant="link"
+                label={t.day.deletePeriod}
+                onPress={() => confirmDeleteCycle(periodCycle.id, t.stats.deleteBody(format.date(periodCycle.startDate)))}
+              />
+            )
           )}
           <ErrorText message={actionError ? errorText(actionError) : null} />
         </Card>

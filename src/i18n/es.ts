@@ -53,6 +53,7 @@ export const es: Messages = {
     invalidMood: "Estado de ánimo no válido.",
     temperatureRange: "La temperatura debe estar entre 34 y 43 °C.",
     invalidBackup: "Este archivo no es una copia de seguridad válida de Döngüm o está dañado. Tus registros no se han modificado.",
+    periodOverlap: "Estas fechas coinciden con otro periodo que ya registraste.",
     lengthRange: (field, min, max) =>
       `${field === "cycleLength" ? "La duración del ciclo" : "La duración del periodo"} debe estar entre ${min} y ${max} días.`,
   },
@@ -313,6 +314,7 @@ export const es: Messages = {
     temperatureLine: (value) => `Temperatura basal: ${value} °C`,
     noLog: "Hoy no hay nada registrado.",
     addLog: "Añadir registro",
+    addPastHint: "Si añades tus periodos anteriores, las predicciones serán más precisas desde ya.",
   },
 
   calendar: {
@@ -370,6 +372,7 @@ export const es: Messages = {
     endHere: "Marcar como último día",
     startHere: "Mi periodo empezó este día",
     deleteStart: "Eliminar el inicio de periodo de este día",
+    deletePeriod: "Eliminar este periodo",
     deleteTitle: "Eliminar ciclo",
     deleteBody: "¿Eliminar el inicio de periodo registrado este día?",
     flow: "Flujo",
@@ -439,6 +442,18 @@ export const es: Messages = {
     importDone: (cycles, logs) => `Se restauraron ${cycles} ciclos y ${logs} registros diarios.`,
     deleteAll: "Eliminar todos los registros",
     deleteAllBody: "Todos los registros de ciclos y diarios de este teléfono se eliminarán para siempre. Esta acción no se puede deshacer.",
+  },
+
+  pastPeriod: {
+    title: "Añadir un periodo anterior",
+    intro:
+      "Añade los periodos que recuerdes. Toca el día en que empezó y luego el día en que terminó. Si duró un solo día, toca el mismo día dos veces.",
+    pickStart: "Toca el día en que empezó.",
+    pickEnd: "Ahora toca el día en que terminó.",
+    save: "Guardar",
+    saved: "Añadido. Puedes añadir otro si quieres.",
+    existing: "Periodo registrado",
+    selected: "Seleccionado",
   },
 
   lock: {

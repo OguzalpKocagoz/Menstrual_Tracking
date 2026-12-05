@@ -52,6 +52,7 @@ export const ptBR: Messages = {
     invalidMood: "Humor inválido.",
     temperatureRange: "A temperatura deve estar entre 34 e 43 °C.",
     invalidBackup: "Este arquivo não é um backup válido do Döngüm ou está danificado. Seus registros não foram alterados.",
+    periodOverlap: "Essas datas coincidem com outra menstruação já registrada.",
     lengthRange: (field, min, max) =>
       `${field === "cycleLength" ? "A duração do ciclo" : "A duração da menstruação"} deve estar entre ${min} e ${max} dias.`,
   },
@@ -312,6 +313,7 @@ export const ptBR: Messages = {
     temperatureLine: (value) => `Temperatura basal: ${value} °C`,
     noLog: "Nada registrado hoje.",
     addLog: "Adicionar registro",
+    addPastHint: "Adicionar suas menstruações anteriores deixa as previsões mais precisas na hora.",
   },
 
   calendar: {
@@ -369,6 +371,7 @@ export const ptBR: Messages = {
     endHere: "Marcar como último dia",
     startHere: "Minha menstruação começou neste dia",
     deleteStart: "Excluir o início de menstruação deste dia",
+    deletePeriod: "Excluir esta menstruação",
     deleteTitle: "Excluir ciclo",
     deleteBody: "Excluir o início de menstruação registrado neste dia?",
     flow: "Fluxo",
@@ -438,6 +441,18 @@ export const ptBR: Messages = {
     importDone: (cycles, logs) => `${cycles} ciclos e ${logs} registros diários restaurados.`,
     deleteAll: "Excluir todos os registros",
     deleteAllBody: "Todos os registros de ciclos e diários deste celular serão excluídos permanentemente. Isso não pode ser desfeito.",
+  },
+
+  pastPeriod: {
+    title: "Adicionar menstruação anterior",
+    intro:
+      "Adicione as menstruações de que você se lembra. Toque no dia em que começou e depois no dia em que terminou. Se durou um dia só, toque duas vezes no mesmo dia.",
+    pickStart: "Toque no dia em que começou.",
+    pickEnd: "Agora toque no dia em que terminou.",
+    save: "Salvar",
+    saved: "Adicionada. Você pode adicionar outra se quiser.",
+    existing: "Menstruação registrada",
+    selected: "Selecionado",
   },
 
   lock: {

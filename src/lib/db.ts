@@ -1,6 +1,7 @@
 import { openDatabaseSync } from "expo-sqlite";
 import { UserError, type Cycle, type DailyLog, type ISODate } from "@/core";
 import {
+  assertNoOverlap,
   assertPeriodRange,
   assertStartDate,
   capturePrediction,
@@ -165,6 +166,28 @@ export async function startPeriod(date: ISODate): Promise<Cycle> {
     cycle.id,
     cycle.startDate,
     cycle.predictedStartDate ?? null,
+  );
+  return cycle;
+}
+
+/**
+ * Geçmiş bir regli başlangıç ve bitişiyle birlikte ekler (hatırlanan eski
+ * kayıtlar). Tahmin kaydı tutulmaz: o gün ekranda bir tahmin gösterilmemişti,
+ * isabet ölçümüne katılmamalı.
+ */
+export async function addPastPeriod(startDate: ISODate, endDate: ISODate): Promise<Cycle> {
+  const today = getToday();
+  assertStartDate(startDate, today);
+  assertStartDate(endDate, today);
+  assertPeriodRange(startDate, endDate);
+  assertNoOverlap(startDate, endDate, await allCycles());
+
+  const cycle: Cycle = { id: newId(), startDate, periodEndDate: endDate, notes: null, predictedStartDate: null };
+  await db.runAsync(
+    "INSERT INTO cycles (id, start_date, period_end_date, notes, predicted_start_date) VALUES (?, ?, ?, NULL, NULL)",
+    cycle.id,
+    cycle.startDate,
+    cycle.periodEndDate,
   );
   return cycle;
 }

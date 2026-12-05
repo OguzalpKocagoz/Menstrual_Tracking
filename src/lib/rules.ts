@@ -69,6 +69,18 @@ export function assertStartDate(date: ISODate, today: ISODate): void {
   if (date > today) throw new UserError("futureStart");
 }
 
+/**
+ * Geriye dönük eklenen bir regl, kayıtlı bir reglin günleriyle çakışamaz.
+ * Bitişi işaretlenmemiş kayıtlar en az başladıkları gün kadar yer kaplar.
+ */
+export function assertNoOverlap(startDate: ISODate, endDate: ISODate, cycles: readonly Cycle[]): void {
+  const clash = cycles.some((cycle) => {
+    const cycleEnd = cycle.periodEndDate ?? cycle.startDate;
+    return startDate <= cycleEnd && endDate >= cycle.startDate;
+  });
+  if (clash) throw new UserError("periodOverlap");
+}
+
 export function assertPeriodRange(startDate: ISODate, periodEndDate: ISODate | null): void {
   if (!periodEndDate) return;
   if (periodEndDate < startDate) {

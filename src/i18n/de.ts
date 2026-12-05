@@ -52,6 +52,7 @@ export const de: Messages = {
     invalidMood: "Ungültige Stimmung.",
     temperatureRange: "Die Temperatur muss zwischen 34 und 43 °C liegen.",
     invalidBackup: "Diese Datei ist keine gültige Döngüm-Sicherung oder beschädigt. Deine Einträge wurden nicht verändert.",
+    periodOverlap: "Diese Tage überschneiden sich mit einer anderen eingetragenen Periode.",
     lengthRange: (field, min, max) =>
       `${field === "cycleLength" ? "Die Zykluslänge" : "Die Periodenlänge"} muss zwischen ${min} und ${max} Tagen liegen.`,
   },
@@ -312,6 +313,7 @@ export const de: Messages = {
     temperatureLine: (value) => `Basaltemperatur: ${value} °C`,
     noLog: "Heute nichts eingetragen.",
     addLog: "Eintrag hinzufügen",
+    addPastHint: "Wenn du frühere Perioden einträgst, werden die Vorhersagen sofort genauer.",
   },
 
   calendar: {
@@ -369,6 +371,7 @@ export const de: Messages = {
     endHere: "Als letzten Tag festlegen",
     startHere: "Meine Periode hat an diesem Tag begonnen",
     deleteStart: "Periodenbeginn an diesem Tag löschen",
+    deletePeriod: "Diese Periode löschen",
     deleteTitle: "Zyklus löschen",
     deleteBody: "Den an diesem Tag eingetragenen Periodenbeginn löschen?",
     flow: "Blutung",
@@ -438,6 +441,18 @@ export const de: Messages = {
     importDone: (cycles, logs) => `${cycles} Zyklen und ${logs} Tageseinträge wiederhergestellt.`,
     deleteAll: "Alle Einträge löschen",
     deleteAllBody: "Alle Zyklus- und Tageseinträge auf diesem Handy werden endgültig gelöscht. Das kann nicht rückgängig gemacht werden.",
+  },
+
+  pastPeriod: {
+    title: "Frühere Periode hinzufügen",
+    intro:
+      "Trag Perioden ein, an die du dich erinnerst. Tippe auf den ersten und dann auf den letzten Tag. Bei nur einem Tag tippe zweimal auf denselben Tag.",
+    pickStart: "Tippe auf den ersten Tag.",
+    pickEnd: "Tippe jetzt auf den letzten Tag.",
+    save: "Speichern",
+    saved: "Hinzugefügt. Du kannst gern noch eine hinzufügen.",
+    existing: "Eingetragene Periode",
+    selected: "Ausgewählt",
   },
 
   lock: {

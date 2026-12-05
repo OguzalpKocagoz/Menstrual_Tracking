@@ -151,6 +151,14 @@ export default function TodayScreen() {
         </Card>
       )}
 
+      {/* Az kayıt varken tahmin varsayılanlara dayanır; geçmişi eklemek hemen iyileştirir. */}
+      {data && data.cycles.length < 3 && (
+        <Card>
+          <Body muted>{t.today.addPastHint}</Body>
+          <Button variant="secondary" label={t.pastPeriod.title} onPress={() => router.push("/gecmis-regl")} />
+        </Card>
+      )}
+
       {/* Bu telefon bir partnerin döngüsünü izliyorsa özeti. */}
       {partnerState.data?.following && partnerView.data && (
         <Card>

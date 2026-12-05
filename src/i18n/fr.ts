@@ -54,6 +54,7 @@ export const fr: Messages = {
     invalidMood: "Humeur non valide.",
     temperatureRange: "La température doit être comprise entre 34 et 43 °C.",
     invalidBackup: "Ce fichier n’est pas une sauvegarde Döngüm valide ou il est endommagé. Vos données n’ont pas été modifiées.",
+    periodOverlap: "Ces dates chevauchent d’autres règles déjà enregistrées.",
     lengthRange: (field, min, max) =>
       `${field === "cycleLength" ? "La durée du cycle" : "La durée des règles"} doit être comprise entre ${min} et ${max} jours.`,
   },
@@ -314,6 +315,7 @@ export const fr: Messages = {
     temperatureLine: (value) => `Température basale : ${value} °C`,
     noLog: "Rien d’enregistré aujourd’hui.",
     addLog: "Ajouter une entrée",
+    addPastHint: "Ajouter vos règles passées rend les prévisions plus précises tout de suite.",
   },
 
   calendar: {
@@ -371,6 +373,7 @@ export const fr: Messages = {
     endHere: "Indiquer comme dernier jour",
     startHere: "Mes règles ont commencé ce jour-là",
     deleteStart: "Supprimer le début des règles de ce jour",
+    deletePeriod: "Supprimer ces règles",
     deleteTitle: "Supprimer le cycle",
     deleteBody: "Supprimer le début des règles enregistré ce jour-là ?",
     flow: "Flux",
@@ -440,6 +443,18 @@ export const fr: Messages = {
     importDone: (cycles, logs) => `${cycles} cycles et ${logs} entrées quotidiennes restaurés.`,
     deleteAll: "Supprimer toutes les données",
     deleteAllBody: "Toutes les données de cycles et quotidiennes de ce téléphone seront définitivement supprimées. Cette action est irréversible.",
+  },
+
+  pastPeriod: {
+    title: "Ajouter des règles passées",
+    intro:
+      "Ajoutez les règles dont vous vous souvenez. Touchez le premier jour, puis le dernier. Pour un seul jour, touchez deux fois le même jour.",
+    pickStart: "Touchez le premier jour.",
+    pickEnd: "Touchez maintenant le dernier jour.",
+    save: "Enregistrer",
+    saved: "Ajouté. Vous pouvez en ajouter d’autres si vous le souhaitez.",
+    existing: "Règles enregistrées",
+    selected: "Sélection",
   },
 
   lock: {

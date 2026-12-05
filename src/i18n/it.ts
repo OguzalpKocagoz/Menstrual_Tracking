@@ -52,6 +52,7 @@ export const it: Messages = {
     invalidMood: "Umore non valido.",
     temperatureRange: "La temperatura deve essere compresa tra 34 e 43 °C.",
     invalidBackup: "Questo file non è un backup valido di Döngüm o è danneggiato. I tuoi dati non sono stati modificati.",
+    periodOverlap: "Queste date si sovrappongono a delle mestruazioni già registrate.",
     lengthRange: (field, min, max) =>
       `${field === "cycleLength" ? "La durata del ciclo" : "La durata delle mestruazioni"} deve essere compresa tra ${min} e ${max} giorni.`,
   },
@@ -312,6 +313,7 @@ export const it: Messages = {
     temperatureLine: (value) => `Temperatura basale: ${value} °C`,
     noLog: "Niente registrato oggi.",
     addLog: "Aggiungi",
+    addPastHint: "Aggiungendo le mestruazioni passate le previsioni diventano subito più precise.",
   },
 
   calendar: {
@@ -369,6 +371,7 @@ export const it: Messages = {
     endHere: "Imposta come ultimo giorno",
     startHere: "Le mestruazioni sono iniziate questo giorno",
     deleteStart: "Elimina l’inizio delle mestruazioni di questo giorno",
+    deletePeriod: "Elimina queste mestruazioni",
     deleteTitle: "Elimina ciclo",
     deleteBody: "Eliminare l’inizio delle mestruazioni registrato in questo giorno?",
     flow: "Flusso",
@@ -438,6 +441,18 @@ export const it: Messages = {
     importDone: (cycles, logs) => `Ripristinati ${cycles} cicli e ${logs} registrazioni giornaliere.`,
     deleteAll: "Elimina tutti i dati",
     deleteAllBody: "Tutti i dati dei cicli e giornalieri su questo telefono verranno eliminati definitivamente. L’operazione non può essere annullata.",
+  },
+
+  pastPeriod: {
+    title: "Aggiungi mestruazioni passate",
+    intro:
+      "Aggiungi le mestruazioni che ricordi. Tocca il primo giorno e poi l’ultimo. Se è durata un solo giorno, tocca due volte lo stesso giorno.",
+    pickStart: "Tocca il primo giorno.",
+    pickEnd: "Ora tocca l’ultimo giorno.",
+    save: "Salva",
+    saved: "Aggiunte. Puoi aggiungerne altre se vuoi.",
+    existing: "Mestruazioni registrate",
+    selected: "Selezionato",
   },
 
   lock: {

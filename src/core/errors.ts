@@ -22,6 +22,7 @@ export type UserErrorCode =
   | "invalidMood"
   | "temperatureRange"
   | "lengthRange"
+  | "periodOverlap"
   | "invalidBackup";
 
 export interface UserErrorParams {

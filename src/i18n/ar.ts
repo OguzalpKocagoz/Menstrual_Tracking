@@ -69,6 +69,7 @@ export const ar: Messages = {
     invalidMood: "حالة مزاجية غير صالحة.",
     temperatureRange: "يجب أن تكون الحرارة بين 34 و43 °C.",
     invalidBackup: "هذا الملف ليس نسخة احتياطية صالحة من Döngüm أو أنه تالف. لم يتم تغيير بياناتك.",
+    periodOverlap: "تتداخل هذه التواريخ مع دورة أخرى مسجّلة.",
     lengthRange: (field, min, max) =>
       `يجب أن يكون ${field === "cycleLength" ? "طول الدورة" : "طول الحيض"} بين ${min} و${max} يومًا.`,
   },
@@ -326,6 +327,7 @@ export const ar: Messages = {
     temperatureLine: (value) => `حرارة الجسم الأساسية: ${value} °C`,
     noLog: "لم يُسجَّل شيء اليوم.",
     addLog: "إضافة تسجيل",
+    addPastHint: "إضافة دوراتك السابقة تجعل التوقعات أدق فورًا.",
   },
 
   calendar: {
@@ -382,6 +384,7 @@ export const ar: Messages = {
     endHere: "تحديده كآخر يوم",
     startHere: "بدأت دورتي في هذا اليوم",
     deleteStart: "حذف بداية الدورة في هذا اليوم",
+    deletePeriod: "حذف هذه الدورة",
     deleteTitle: "حذف الدورة",
     deleteBody: "حذف بداية الدورة المسجّلة في هذا اليوم؟",
     flow: "النزيف",
@@ -451,6 +454,18 @@ export const ar: Messages = {
     importDone: (cycleCount, logs) => `تمت استعادة ${cycleCount} دورة و${logs} تسجيل يومي.`,
     deleteAll: "حذف كل البيانات",
     deleteAllBody: "ستُحذف كل بيانات الدورات والتسجيلات اليومية على هذا الهاتف نهائيًا. لا يمكن التراجع عن ذلك.",
+  },
+
+  pastPeriod: {
+    title: "إضافة دورة سابقة",
+    intro:
+      "أضيفي الدورات التي تتذكرينها. اضغطي على يوم بدايتها ثم على يوم نهايتها. إذا استمرت يومًا واحدًا، اضغطي على اليوم نفسه مرتين.",
+    pickStart: "اضغطي على يوم البداية.",
+    pickEnd: "اضغطي الآن على يوم النهاية.",
+    save: "حفظ",
+    saved: "تمت الإضافة. يمكنك إضافة دورة أخرى إن أردتِ.",
+    existing: "دورة مسجّلة",
+    selected: "المحدد",
   },
 
   lock: {

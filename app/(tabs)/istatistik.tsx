@@ -1,3 +1,4 @@
+import { useRouter } from "expo-router";
 import { useMemo } from "react";
 import { Alert, Pressable, Text, View } from "react-native";
 import {
@@ -8,7 +9,7 @@ import {
   sortCycles,
 } from "@/core";
 import { InsightList } from "@/components/insight-list";
-import { Body, Card, ErrorText, Heading, Loading, Screen } from "@/components/ui";
+import { Body, Button, Card, ErrorText, Heading, Loading, Screen } from "@/components/ui";
 import { useI18n } from "@/i18n";
 import { AdBanner } from "@/lib/ads";
 import { useCycleData, useDeleteCycle, useToday } from "@/lib/data";
@@ -32,6 +33,7 @@ export default function StatsScreen() {
   const today = useToday();
   const { data, isLoading, isRefetching, refetch } = useCycleData();
   const remove = useDeleteCycle();
+  const router = useRouter();
 
   const view = useMemo(() => {
     if (!data) return null;
@@ -89,19 +91,36 @@ export default function StatsScreen() {
         <ErrorText message={remove.error ? errorText(remove.error) : null} />
         {history.length === 0 && <Body muted>{t.stats.noHistory}</Body>}
         {history.map(({ cycle, length, periodLength }) => (
-          <Pressable
+          <View
             key={cycle.id}
-            onLongPress={() => confirmDelete(cycle.id, format.date(cycle.startDate))}
-            style={{ paddingVertical: 6, borderBottomWidth: 1, borderBottomColor: palette.border }}
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 8,
+              paddingVertical: 6,
+              borderBottomWidth: 1,
+              borderBottomColor: palette.border,
+            }}
           >
-            <Text style={{ color: palette.text, fontWeight: "600" }}>{format.date(cycle.startDate)}</Text>
-            <Text style={{ color: palette.textMuted }}>
-              {length !== null ? t.stats.cycleLength(length) : t.stats.ongoing} ·{" "}
-              {periodLength !== null ? t.stats.bleeding(periodLength) : t.stats.noEnd}
-            </Text>
-          </Pressable>
+            <View style={{ flex: 1 }}>
+              <Text style={{ color: palette.text, fontWeight: "600" }}>{format.date(cycle.startDate)}</Text>
+              <Text style={{ color: palette.textMuted }}>
+                {length !== null ? t.stats.cycleLength(length) : t.stats.ongoing} ·{" "}
+                {periodLength !== null ? t.stats.bleeding(periodLength) : t.stats.noEnd}
+              </Text>
+            </View>
+            {/* Yanlış kaydı bulmak kolay olsun: silme düğmesi her satırda görünür. */}
+            <Pressable
+              onPress={() => confirmDelete(cycle.id, format.date(cycle.startDate))}
+              hitSlop={10}
+              accessibilityRole="button"
+              accessibilityLabel={`${t.common.delete}: ${format.date(cycle.startDate)}`}
+            >
+              <Text style={{ color: palette.period, fontWeight: "600" }}>{t.common.delete}</Text>
+            </Pressable>
+          </View>
         ))}
-        {history.length > 0 && <Body muted>{t.stats.longPressHint}</Body>}
+        <Button variant="secondary" label={t.pastPeriod.title} onPress={() => router.push("/gecmis-regl")} />
       </Card>
     </Screen>
   );

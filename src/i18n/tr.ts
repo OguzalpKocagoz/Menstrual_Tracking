@@ -72,6 +72,7 @@ export const tr = {
     invalidMood: "Geçersiz ruh hâli.",
     temperatureRange: "Sıcaklık 34–43 °C arasında olmalı.",
     invalidBackup: "Bu dosya geçerli bir Döngüm yedeği değil ya da bozulmuş. Kayıtlarına dokunulmadı.",
+    periodOverlap: "Bu tarihler kayıtlı başka bir reglinle çakışıyor.",
     lengthRange: (field: "cycleLength" | "periodLength", min: number, max: number) =>
       `${field === "cycleLength" ? "Döngü uzunluğu" : "Regl süresi"} ${min}–${max} gün arasında olmalı.`,
   },
@@ -338,6 +339,7 @@ export const tr = {
     temperatureLine: (value: string) => `Bazal sıcaklık: ${value} °C`,
     noLog: "Bugün için kayıt yok.",
     addLog: "Kayıt ekle",
+    addPastHint: "Eski reglerini eklersen tahminler hemen daha isabetli olur.",
   },
 
   calendar: {
@@ -395,6 +397,7 @@ export const tr = {
     endHere: "Bitişi bu güne al",
     startHere: "Adetim bu gün başladı",
     deleteStart: "Bu güne girilen başlangıcı sil",
+    deletePeriod: "Bu regl kaydını sil",
     deleteTitle: "Döngüyü sil",
     deleteBody: "Bu güne girilen adet başlangıcı silinsin mi?",
     flow: "Kanama yoğunluğu",
@@ -464,6 +467,18 @@ export const tr = {
     importDone: (cycles: number, logs: number) => `Geri yüklendi: ${cycles} döngü, ${logs} günlük kayıt.`,
     deleteAll: "Tüm kayıtları sil",
     deleteAllBody: "Bu telefondaki bütün döngü ve günlük kayıtların kalıcı olarak silinecek. Geri alınamaz.",
+  },
+
+  pastPeriod: {
+    title: "Geçmiş regl ekle",
+    intro:
+      "Hatırladığın eski reglerini ekle. Önce reglin başladığı güne, sonra bittiği güne dokun. Tek günlükse aynı güne iki kez dokun.",
+    pickStart: "Başladığı güne dokun.",
+    pickEnd: "Şimdi bittiği güne dokun.",
+    save: "Kaydet",
+    saved: "Eklendi. İstersen bir tane daha ekleyebilirsin.",
+    existing: "Kayıtlı regl",
+    selected: "Seçilen",
   },
 
   lock: {
