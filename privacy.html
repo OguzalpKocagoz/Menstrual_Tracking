@@ -14,18 +14,22 @@
   h3 { font-size: 16px; margin: 20px 0 4px; }
   p, li { color: var(--text); }
   .muted { color: var(--muted); }
+  nav { line-height: 2; }
   nav a, a { color: var(--brand); }
   section { background: var(--surface); border-radius: 16px; padding: 8px 20px 20px; margin-top: 24px; }
-  table { border-collapse: collapse; width: 100%; font-size: 15px; }
-  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #4a2333; vertical-align: top; }
+  section[dir="rtl"] { text-align: right; }
 </style>
 </head>
 <body>
 <main>
   <h1>Döngüm</h1>
-  <p class="muted">Gizlilik Politikası · Privacy Policy — Yürürlük / Effective: 27.11.2026</p>
-  <nav><a href="#tr">Türkçe</a> · <a href="#en">English</a></nav>
+  <p class="muted">Gizlilik Politikası · Privacy Policy — Yürürlük / Effective: 05.12.2026</p>
+  <nav>
+    <a href="#tr">Türkçe</a> · <a href="#en">English</a> · <a href="#es">Español</a> · <a href="#pt">Português (Brasil)</a> ·
+    <a href="#de">Deutsch</a> · <a href="#fr">Français</a> · <a href="#it">Italiano</a> · <a href="#ar">العربية</a>
+  </nav>
 
+  <!-- ───────────────────────── Türkçe ───────────────────────── -->
   <section id="tr" lang="tr">
     <h2>Gizlilik Politikası</h2>
     <p>Bu politika, Ddmo tarafından geliştirilen Döngüm uygulamasının ("Uygulama") verilerinizi nasıl işlediğini açıklar. Veri sorumlusu: Ddmo (bireysel geliştirici), iletişim: <a href="mailto:kocagozoguzalp@gmail.com">kocagozoguzalp@gmail.com</a>.</p>
@@ -39,7 +43,7 @@
     </ul>
 
     <h3>2. Telefonunuzda saklanan veriler</h3>
-    <p>Girdiğiniz döngü ve günlük kayıtlar, ayarlarınız (tema, dil, hatırlatma tercihleri) uygulamanın telefondaki özel depolama alanında tutulur. Bu verilere biz erişemeyiz. Telefonunuzda Android'in otomatik yedeklemesi açıksa, bu dosya Google hesabınıza bağlı Google Drive yedeğinize Google tarafından yedeklenebilir; bu yedek Google'ın gizlilik koşullarına tabidir ve telefon ayarlarından kapatılabilir.</p>
+    <p>Girdiğiniz döngü ve günlük kayıtlar, ayarlarınız (tema, dil, hatırlatma tercihleri) uygulamanın telefondaki özel depolama alanında tutulur. Bu verilere biz erişemeyiz. Telefonunuzun otomatik yedeklemesi açıksa (Android'de Google yedeği, iPhone'da iCloud yedeği), bu veriler telefonunuzun yedeğine dahil edilebilir; bu yedek ilgili şirketin koşullarına tabidir ve telefon ayarlarından kapatılabilir.</p>
     <p>Ayarlar &gt; "Kayıtları dışa aktar" ile kayıtlarınızı bir dosyaya alabilirsiniz. Dosya yalnızca siz istediğinizde oluşturulur ve telefonun paylaşma penceresinde seçtiğiniz yere (ör. Google Drive, e-posta) siz gönderirsiniz; uygulama dosyayı hiçbir yere kendisi göndermez. Dosya şifresizdir ve sağlık bilgisi içerir.</p>
     <p>Uygulama kilidi, telefonunuzun kendi ekran kilidini (parmak izi, yüz, PIN) kullanır; biyometrik veriniz uygulamaya ya da bize iletilmez.</p>
 
@@ -55,7 +59,7 @@
     <p>Hatırlatmalar telefonunuzda zamanlanan yerel bildirimlerdir; sunucu kullanılmaz. Bildirim metni varsayılan olarak hatırlatmanın konusunu söyler (ör. "Adetine 2 gün kaldı"); kilit ekranında görünmesini istemiyorsanız Ayarlar &gt; Hatırlatmalar &gt; "Bildirim metnini gizle" ile nötr metne çevirebilirsiniz.</p>
 
     <h3>6. Verilerinizi silme</h3>
-    <p>Ayarlar &gt; "Tüm kayıtları sil" ile kayıtlarınızı kalıcı olarak silebilirsiniz. Uygulamayı kaldırmak da telefondaki bütün verileri siler. Bizde sizinle ilgili saklanan bir sağlık verisi yoktur.</p>
+    <p>Ayarlar &gt; "Tüm kayıtları sil" ile kayıtlarınızı kalıcı olarak silebilirsiniz. Uygulamayı kaldırmak da telefondaki bütün verileri siler. Bizde sizinle ilgili saklanan okunabilir bir sağlık verisi yoktur.</p>
 
     <h3>7. Haklarınız</h3>
     <p>6698 sayılı KVKK ve (Avrupa'daki kullanıcılar için) GDPR kapsamında verilerinize erişme, düzeltme, silme, işlemeye itiraz etme ve şikâyet hakkına sahipsiniz (Türkiye'de Kişisel Verileri Koruma Kurumu, AB'de ülkenizin veri koruma otoritesi). Kayıtlarınız telefonunuzda olduğu için bu hakları çoğunlukla uygulama içinden doğrudan kullanabilirsiniz; reklam verileri için Google'a başvurabilirsiniz. Sorularınız için bize e-posta gönderin.</p>
@@ -67,9 +71,10 @@
     <p>Döngüm yalnızca kişisel takip amaçlıdır; tıbbi tavsiye, teşhis ya da tedavinin yerine geçmez ve doğum kontrolü yöntemi olarak kullanılamaz.</p>
 
     <h3>10. Değişiklikler</h3>
-    <p>Hesap, partnerle paylaşım ya da uygulama içi satın alma gibi özellikler eklendiğinde bu politika güncellenecek ve değişiklik uygulama içinde duyurulacaktır.</p>
+    <p>Hesap ya da uygulama içi satın alma gibi özellikler eklendiğinde bu politika güncellenecek ve değişiklik uygulama içinde duyurulacaktır. Çevirilerle Türkçe metin arasında fark olursa Türkçe metin esas alınır.</p>
   </section>
 
+  <!-- ───────────────────────── English ───────────────────────── -->
   <section id="en" lang="en">
     <h2>Privacy Policy</h2>
     <p>This policy explains how the Döngüm app ("App"), developed by Ddmo, handles your data. Data controller: Ddmo (individual developer), contact: <a href="mailto:kocagozoguzalp@gmail.com">kocagozoguzalp@gmail.com</a>.</p>
@@ -83,8 +88,8 @@
     </ul>
 
     <h3>2. Data stored on your phone</h3>
-    <p>Your cycle and daily entries and your settings (theme, language, reminder preferences) are kept in the App's private storage on your phone. We cannot access them. If Android auto-backup is enabled on your phone, Google may back up this file to the Google Drive backup linked to your Google account; that backup is subject to Google's terms and can be turned off in your phone's settings.</p>
-    <p>With Settings &gt; "Export entries" you can save your entries to a file. The file is created only when you ask for it, and you send it yourself to the place you choose in your phone&#39;s share sheet (e.g. Google Drive, email); the App never sends it anywhere on its own. The file is not encrypted and contains health information.</p>
+    <p>Your cycle and daily entries and your settings (theme, language, reminder preferences) are kept in the App's private storage on your phone. We cannot access them. If your phone's automatic backup is on (Google backup on Android, iCloud backup on iPhone), this data may be included in your phone's backup; that backup is subject to the provider's terms and can be turned off in your phone's settings.</p>
+    <p>With Settings &gt; "Export entries" you can save your entries to a file. The file is created only when you ask for it, and you send it yourself to the place you choose in your phone's share sheet (e.g. Google Drive, email); the App never sends it anywhere on its own. The file is not encrypted and contains health information.</p>
     <p>The app lock uses your phone's own screen lock (fingerprint, face, PIN); your biometric data is never shared with the App or with us.</p>
 
     <h3>3. Ads (Android only, Google AdMob)</h3>
@@ -99,10 +104,10 @@
     <p>Reminders are local notifications scheduled on your phone; no server is involved. By default the text says what the reminder is about (e.g. "Your period is due in 2 days"); if you don't want that on your lock screen, turn on Settings &gt; Reminders &gt; "Hide reminder text" for neutral wording.</p>
 
     <h3>6. Deleting your data</h3>
-    <p>Use Settings &gt; "Delete all entries" to permanently delete your entries. Uninstalling the App also deletes all of its data on your phone. We hold no health data about you.</p>
+    <p>Use Settings &gt; "Delete all entries" to permanently delete your entries. Uninstalling the App also deletes all of its data on your phone. We hold no readable health data about you.</p>
 
     <h3>7. Your rights</h3>
-    <p>Under the GDPR (for users in Europe) and Turkish law (KVKK) you have the right to access, correct and delete your data, to object to processing and to lodge a complaint with your data protection authority. Because your entries are on your phone, you can exercise most of these rights directly in the App; for advertising data you can contact Google. Email us with any questions.</p>
+    <p>Under the GDPR (for users in Europe), the UK GDPR and Turkish law (KVKK) you have the right to access, correct and delete your data, to object to processing and to lodge a complaint with your data protection authority. Because your entries are on your phone, you can exercise most of these rights directly in the App; for advertising data you can contact Google. Email us with any questions.</p>
 
     <h3>8. Children</h3>
     <p>The App is not directed at children under 13.</p>
@@ -111,8 +116,291 @@
     <p>Döngüm is for personal tracking only. It is not a substitute for medical advice, diagnosis or treatment and must not be used as a method of birth control.</p>
 
     <h3>10. Changes</h3>
-    <p>When features such as accounts, partner sharing or in-app purchases are added, this policy will be updated and the change announced in the App.</p>
+    <p>When features such as accounts or in-app purchases are added, this policy will be updated and the change announced in the App. If a translation differs from the Turkish text, the Turkish text prevails.</p>
+  </section>
+
+  <!-- ───────────────────────── Español ───────────────────────── -->
+  <section id="es" lang="es">
+    <h2>Política de privacidad</h2>
+    <p>Esta política explica cómo la app Döngüm ("la App"), desarrollada por Ddmo, trata tus datos. Responsable del tratamiento: Ddmo (desarrollador individual), contacto: <a href="mailto:kocagozoguzalp@gmail.com">kocagozoguzalp@gmail.com</a>.</p>
+
+    <h3>1. En resumen</h3>
+    <ul>
+      <li>No necesitas cuenta. Tus registros de periodo, síntomas, estado de ánimo, temperatura y notas se guardan <strong>solo en tu teléfono</strong> y nunca se envían a nosotros ni a ningún otro servidor.</li>
+      <li>Las predicciones se calculan en tu teléfono.</li>
+      <li>Si usas la función opcional de compartir con tu pareja, el resumen se cifra de extremo a extremo; nuestro servidor no puede leerlo.</li>
+      <li><strong>La versión para iPhone no tiene anuncios</strong> y no recopila datos. La versión para Android muestra anuncios de Google AdMob; tus registros de salud <strong>nunca</strong> se añaden a las solicitudes de anuncios.</li>
+    </ul>
+
+    <h3>2. Datos guardados en tu teléfono</h3>
+    <p>Tus registros de ciclo y diarios y tus ajustes (tema, idioma, preferencias de recordatorios) se guardan en el almacenamiento privado de la App en tu teléfono. No podemos acceder a ellos. Si la copia de seguridad automática de tu teléfono está activada (copia de Google en Android, copia de iCloud en iPhone), estos datos pueden incluirse en ella; esa copia está sujeta a las condiciones del proveedor y puede desactivarse en los ajustes del teléfono.</p>
+    <p>Con Ajustes &gt; "Exportar registros" puedes guardar tus registros en un archivo. El archivo solo se crea cuando lo pides y eres tú quien lo envía al lugar que elijas en el menú de compartir del teléfono (p. ej., Google Drive, correo); la App nunca lo envía por su cuenta. El archivo no está cifrado y contiene información de salud.</p>
+    <p>El bloqueo de la app usa el bloqueo de pantalla de tu teléfono (huella, rostro, PIN); tus datos biométricos nunca se comparten con la App ni con nosotros.</p>
+
+    <h3>3. Anuncios (solo Android, Google AdMob)</h3>
+    <p>La versión para iPhone no contiene anuncios ni bibliotecas de anuncios. La versión para Android usa Google AdMob para mostrar anuncios. AdMob puede recopilar datos como tu identificador de publicidad, tu dirección IP (para deducir una ubicación aproximada), información del dispositivo y de la app e interacciones con anuncios, según la <a href="https://policies.google.com/privacy">Política de privacidad</a> de Google. A los usuarios del Espacio Económico Europeo, el Reino Unido y Suiza se les muestra el formulario de consentimiento de Google la primera vez que abren la App; si rechazas los anuncios personalizados, se muestran anuncios no personalizados (limitados). Puedes cambiar tu elección en Ajustes &gt; Privacidad &gt; "Opciones de privacidad de anuncios". Puedes restablecer o eliminar tu identificador de publicidad en los ajustes del teléfono.</p>
+
+    <h3>4. Compartir con tu pareja (opcional)</h3>
+    <p>Si usas esta función, se comparte con tu pareja un breve resumen de tu ciclo (día del ciclo, fase, rango del próximo periodo, ventana fértil; el estado de ánimo y los síntomas de hoy solo si lo permites). Tus notas, temperatura, flujo y registros anteriores <strong>nunca</strong> se comparten.</p>
+    <p>El resumen se <strong>cifra de extremo a extremo</strong> en tu teléfono (AES-256-GCM). La clave solo está en el código de invitación que envías a tu pareja y nunca llega a nuestro servidor, por lo que nuestro servidor <strong>no puede leer</strong> el resumen. El servidor solo guarda: un identificador de dispositivo anónimo generado al azar, un hash irreversible de su clave de acceso, el vínculo para compartir y el último resumen cifrado. No se guarda ningún nombre, correo ni número de teléfono y no se necesita cuenta. No se guarda historial; solo el último resumen.</p>
+    <p>El servidor está en un centro de datos en Turquía. Tu dirección IP solo se usa momentáneamente durante una solicitud para evitar abusos (limitación de frecuencia) y no se guarda. Cuando dejas de compartir o tu pareja se desconecta, los datos relacionados se eliminan de inmediato. Puedes eliminar todos tus datos del servidor en la App, en Pareja &gt; "Eliminar mis datos del servidor"; los registros sin uso durante 13 meses se eliminan automáticamente.</p>
+
+    <h3>5. Notificaciones</h3>
+    <p>Los recordatorios son notificaciones locales programadas en tu teléfono; no interviene ningún servidor. De forma predeterminada el texto dice de qué trata el recordatorio (p. ej., "Faltan 2 días para tu periodo"); si no quieres que aparezca en la pantalla de bloqueo, activa Ajustes &gt; Recordatorios &gt; "Ocultar el texto de los recordatorios" para usar un texto neutro.</p>
+
+    <h3>6. Eliminar tus datos</h3>
+    <p>Usa Ajustes &gt; "Eliminar todos los registros" para borrar tus registros de forma permanente. Desinstalar la App también elimina todos sus datos de tu teléfono. No guardamos ningún dato de salud legible sobre ti.</p>
+
+    <h3>7. Tus derechos</h3>
+    <p>En virtud del RGPD (para usuarios en Europa) y de la ley turca (KVKK), tienes derecho a acceder a tus datos, rectificarlos y suprimirlos, a oponerte a su tratamiento y a presentar una reclamación ante tu autoridad de protección de datos. Como tus registros están en tu teléfono, puedes ejercer la mayoría de estos derechos directamente en la App; para los datos publicitarios puedes dirigirte a Google. Escríbenos si tienes cualquier pregunta.</p>
+
+    <h3>8. Menores</h3>
+    <p>La App no está dirigida a menores de 13 años.</p>
+
+    <h3>9. Aviso médico</h3>
+    <p>Döngüm sirve solo para el seguimiento personal. No sustituye el consejo, diagnóstico ni tratamiento médico y no debe usarse como método anticonceptivo.</p>
+
+    <h3>10. Cambios</h3>
+    <p>Cuando se añadan funciones como cuentas o compras dentro de la app, esta política se actualizará y el cambio se anunciará en la App. Si una traducción difiere del texto en turco, prevalece el texto en turco.</p>
+  </section>
+
+  <!-- ───────────────────────── Português (Brasil) ───────────────────────── -->
+  <section id="pt" lang="pt-BR">
+    <h2>Política de Privacidade</h2>
+    <p>Esta política explica como o app Döngüm ("App"), desenvolvido por Ddmo, trata seus dados. Controlador dos dados: Ddmo (desenvolvedor individual), contato: <a href="mailto:kocagozoguzalp@gmail.com">kocagozoguzalp@gmail.com</a>.</p>
+
+    <h3>1. Resumo</h3>
+    <ul>
+      <li>Você não precisa de conta. Seus registros de menstruação, sintomas, humor, temperatura e anotações ficam salvos <strong>apenas no seu celular</strong> e nunca são enviados para nós ou para qualquer outro servidor.</li>
+      <li>As previsões são calculadas no seu celular.</li>
+      <li>No compartilhamento opcional com o parceiro, o resumo é criptografado de ponta a ponta; nosso servidor não consegue lê-lo.</li>
+      <li><strong>A versão para iPhone não tem anúncios</strong> e não coleta dados. A versão para Android mostra anúncios do Google AdMob; seus registros de saúde <strong>nunca</strong> são incluídos nas solicitações de anúncios.</li>
+    </ul>
+
+    <h3>2. Dados salvos no seu celular</h3>
+    <p>Seus registros de ciclo e diários e suas configurações (tema, idioma, preferências de lembretes) ficam no armazenamento privado do App no seu celular. Não temos acesso a eles. Se o backup automático do seu celular estiver ativado (backup do Google no Android, backup do iCloud no iPhone), esses dados podem ser incluídos nele; esse backup está sujeito aos termos do provedor e pode ser desativado nas configurações do celular.</p>
+    <p>Em Ajustes &gt; "Exportar registros" você pode salvar seus registros em um arquivo. O arquivo só é criado quando você pede, e é você quem o envia para o lugar escolhido no menu de compartilhamento do celular (por exemplo, Google Drive, e-mail); o App nunca o envia sozinho. O arquivo não é criptografado e contém informações de saúde.</p>
+    <p>O bloqueio do app usa o bloqueio de tela do seu celular (digital, rosto, PIN); seus dados biométricos nunca são compartilhados com o App nem conosco.</p>
+
+    <h3>3. Anúncios (somente Android, Google AdMob)</h3>
+    <p>A versão para iPhone não tem anúncios nem biblioteca de anúncios. A versão para Android usa o Google AdMob para exibir anúncios. O AdMob pode coletar dados como seu ID de publicidade, endereço IP (para estimar a localização aproximada), informações do aparelho e do app e interações com anúncios, conforme a <a href="https://policies.google.com/privacy">Política de Privacidade</a> do Google. Usuários do Espaço Econômico Europeu, do Reino Unido e da Suíça veem o formulário de consentimento do Google na primeira abertura; se você recusar anúncios personalizados, serão exibidos anúncios não personalizados (limitados). Você pode mudar sua escolha em Ajustes &gt; Privacidade &gt; "Opções de privacidade de anúncios". Você pode redefinir ou excluir seu ID de publicidade nas configurações do celular.</p>
+
+    <h3>4. Compartilhamento com o parceiro (opcional)</h3>
+    <p>Se você usar o compartilhamento, um breve resumo do seu ciclo (dia do ciclo, fase, intervalo da próxima menstruação, janela fértil; humor e sintomas do dia somente se você permitir) é compartilhado com seu parceiro. Suas anotações, temperatura, fluxo e registros anteriores <strong>nunca</strong> são compartilhados.</p>
+    <p>O resumo é <strong>criptografado de ponta a ponta</strong> no seu celular (AES-256-GCM). A chave existe apenas no código de convite que você envia ao seu parceiro e nunca é enviada ao nosso servidor; por isso nosso servidor <strong>não consegue ler</strong> o resumo. O servidor guarda apenas: um ID de aparelho anônimo gerado aleatoriamente, um hash irreversível da chave de acesso, o vínculo de compartilhamento e o último resumo criptografado. Nenhum nome, e-mail ou número de telefone é armazenado e não é preciso conta. Não há histórico; somente o último resumo é guardado.</p>
+    <p>O servidor fica em um data center na Turquia. Seu endereço IP é usado apenas momentaneamente durante uma solicitação para evitar abusos (limite de requisições) e não é armazenado. Quando você para de compartilhar ou seu parceiro se desconecta, os dados relacionados são excluídos imediatamente. Você pode excluir todos os seus dados do servidor no App, em Parceiro &gt; "Excluir meus dados do servidor"; registros sem uso por 13 meses são excluídos automaticamente.</p>
+
+    <h3>5. Notificações</h3>
+    <p>Os lembretes são notificações locais agendadas no seu celular; nenhum servidor é usado. Por padrão o texto diz do que se trata o lembrete (por exemplo, "Faltam 2 dias para a menstruação"); se não quiser que isso apareça na tela de bloqueio, ative Ajustes &gt; Lembretes &gt; "Ocultar o texto dos lembretes" para usar um texto neutro.</p>
+
+    <h3>6. Excluir seus dados</h3>
+    <p>Use Ajustes &gt; "Excluir todos os registros" para apagar seus registros permanentemente. Desinstalar o App também apaga todos os dados dele no seu celular. Não guardamos nenhum dado de saúde legível sobre você.</p>
+
+    <h3>7. Seus direitos</h3>
+    <p>Nos termos da LGPD (Lei nº 13.709/2018), do GDPR (para usuários na Europa) e da lei turca (KVKK), você tem direito de acessar, corrigir e excluir seus dados, de se opor ao tratamento e de apresentar reclamação à autoridade de proteção de dados (no Brasil, a ANPD). Como seus registros estão no seu celular, você pode exercer a maioria desses direitos diretamente no App; para dados de publicidade, você pode entrar em contato com o Google. Envie um e-mail para nós em caso de dúvidas.</p>
+
+    <h3>8. Crianças</h3>
+    <p>O App não é destinado a crianças menores de 13 anos.</p>
+
+    <h3>9. Aviso médico</h3>
+    <p>O Döngüm serve apenas para acompanhamento pessoal. Não substitui orientação, diagnóstico ou tratamento médico e não deve ser usado como método contraceptivo.</p>
+
+    <h3>10. Alterações</h3>
+    <p>Quando recursos como contas ou compras no app forem adicionados, esta política será atualizada e a mudança será anunciada no App. Se uma tradução divergir do texto em turco, prevalece o texto em turco.</p>
+  </section>
+
+  <!-- ───────────────────────── Deutsch ───────────────────────── -->
+  <section id="de" lang="de">
+    <h2>Datenschutzerklärung</h2>
+    <p>Diese Erklärung beschreibt, wie die von Ddmo entwickelte App Döngüm („App“) mit deinen Daten umgeht. Verantwortlicher: Ddmo (Einzelentwickler), Kontakt: <a href="mailto:kocagozoguzalp@gmail.com">kocagozoguzalp@gmail.com</a>.</p>
+
+    <h3>1. Kurz gesagt</h3>
+    <ul>
+      <li>Du brauchst kein Konto. Deine Einträge zu Periode, Symptomen, Stimmung, Temperatur und Notizen werden <strong>nur auf deinem Handy</strong> gespeichert und nie an uns oder einen anderen Server gesendet.</li>
+      <li>Vorhersagen werden auf deinem Handy berechnet.</li>
+      <li>Beim optionalen Teilen mit dem Partner wird die Zusammenfassung Ende-zu-Ende-verschlüsselt; unser Server kann sie nicht lesen.</li>
+      <li><strong>Die iPhone-Version enthält keine Werbung</strong> und erhebt keine Daten. Die Android-Version zeigt Werbung von Google AdMob; deine Gesundheitseinträge werden Werbeanfragen <strong>niemals</strong> hinzugefügt.</li>
+    </ul>
+
+    <h3>2. Auf deinem Handy gespeicherte Daten</h3>
+    <p>Deine Zyklus- und Tageseinträge sowie deine Einstellungen (Design, Sprache, Erinnerungen) liegen im privaten Speicher der App auf deinem Handy. Wir haben keinen Zugriff darauf. Ist die automatische Sicherung deines Handys aktiv (Google-Sicherung unter Android, iCloud-Backup auf dem iPhone), können diese Daten Teil dieser Sicherung sein; sie unterliegt den Bedingungen des jeweiligen Anbieters und kann in den Einstellungen deines Handys deaktiviert werden.</p>
+    <p>Über Einstellungen &gt; „Einträge exportieren“ kannst du deine Einträge in einer Datei speichern. Die Datei wird nur auf deinen Wunsch erstellt, und du selbst sendest sie über das Teilen-Menü deines Handys an den gewählten Ort (z. B. Google Drive, E-Mail); die App sendet sie nie selbstständig. Die Datei ist nicht verschlüsselt und enthält Gesundheitsdaten.</p>
+    <p>Die App-Sperre nutzt die Bildschirmsperre deines Handys (Fingerabdruck, Gesicht, PIN); deine biometrischen Daten werden weder an die App noch an uns weitergegeben.</p>
+
+    <h3>3. Werbung (nur Android, Google AdMob)</h3>
+    <p>Die iPhone-Version enthält weder Werbung noch eine Werbebibliothek. Die Android-Version nutzt Google AdMob, um Werbung anzuzeigen. AdMob kann Daten wie deine Werbe-ID, IP-Adresse (zur Ableitung des ungefähren Standorts), Geräte- und App-Informationen sowie Interaktionen mit Werbung gemäß der <a href="https://policies.google.com/privacy">Datenschutzerklärung</a> von Google erheben. Nutzerinnen und Nutzer im Europäischen Wirtschaftsraum, im Vereinigten Königreich und in der Schweiz sehen beim ersten Start das Einwilligungsformular von Google; lehnst du personalisierte Werbung ab, wird nicht personalisierte (eingeschränkte) Werbung angezeigt. Du kannst deine Wahl unter Einstellungen &gt; Datenschutz &gt; „Datenschutzoptionen für Werbung“ ändern. Deine Werbe-ID kannst du in den Einstellungen deines Handys zurücksetzen oder löschen.</p>
+
+    <h3>4. Teilen mit dem Partner (optional)</h3>
+    <p>Wenn du diese Funktion nutzt, wird eine kurze Zusammenfassung deines Zyklus (Zyklustag, Phase, Zeitraum der nächsten Periode, fruchtbares Fenster; Stimmung und Symptome von heute nur mit deiner Erlaubnis) mit deinem Partner geteilt. Notizen, Temperatur, Blutungsstärke und frühere Einträge werden <strong>nie</strong> geteilt.</p>
+    <p>Die Zusammenfassung wird auf deinem Handy <strong>Ende-zu-Ende-verschlüsselt</strong> (AES-256-GCM). Der Schlüssel steckt nur im Einladungscode, den du deinem Partner schickst, und wird nie an unseren Server gesendet; unser Server kann die Zusammenfassung daher <strong>nicht lesen</strong>. Auf dem Server werden nur gespeichert: eine zufällig erzeugte anonyme Geräte-ID, ein nicht umkehrbarer Hash ihres Zugangsschlüssels, die Freigabeverknüpfung und die letzte verschlüsselte Zusammenfassung. Name, E-Mail oder Telefonnummer werden nicht gespeichert, ein Konto ist nicht nötig. Es gibt keinen Verlauf; nur die letzte Zusammenfassung wird gespeichert.</p>
+    <p>Der Server steht in einem Rechenzentrum in der Türkei. Deine IP-Adresse wird während einer Anfrage nur kurz zur Missbrauchsabwehr (Ratenbegrenzung) verwendet und nicht gespeichert. Wenn du das Teilen beendest oder dein Partner die Verbindung trennt, werden die zugehörigen Daten sofort gelöscht. Unter Partner &gt; „Meine Daten auf dem Server löschen“ kannst du alle deine Daten auf dem Server löschen; Einträge, die 13 Monate nicht genutzt wurden, werden automatisch gelöscht.</p>
+
+    <h3>5. Benachrichtigungen</h3>
+    <p>Erinnerungen sind lokale Benachrichtigungen, die auf deinem Handy geplant werden; es ist kein Server beteiligt. Standardmäßig sagt der Text, worum es geht (z. B. „Deine Periode beginnt in 2 Tagen“); wenn du das nicht auf dem Sperrbildschirm sehen möchtest, aktiviere Einstellungen &gt; Erinnerungen &gt; „Erinnerungstext ausblenden“ für einen neutralen Text.</p>
+
+    <h3>6. Deine Daten löschen</h3>
+    <p>Unter Einstellungen &gt; „Alle Einträge löschen“ kannst du deine Einträge endgültig löschen. Auch das Deinstallieren der App löscht alle ihre Daten auf deinem Handy. Wir speichern keine lesbaren Gesundheitsdaten über dich.</p>
+
+    <h3>7. Deine Rechte</h3>
+    <p>Nach der DSGVO und dem türkischen Datenschutzgesetz (KVKK) hast du das Recht auf Auskunft, Berichtigung und Löschung deiner Daten, auf Widerspruch gegen die Verarbeitung und auf Beschwerde bei deiner Datenschutzaufsichtsbehörde. Da deine Einträge auf deinem Handy liegen, kannst du die meisten dieser Rechte direkt in der App ausüben; für Werbedaten kannst du dich an Google wenden. Schreib uns bei Fragen eine E-Mail.</p>
+
+    <h3>8. Kinder</h3>
+    <p>Die App richtet sich nicht an Kinder unter 13 Jahren.</p>
+
+    <h3>9. Medizinischer Hinweis</h3>
+    <p>Döngüm dient nur der persönlichen Erfassung. Die App ersetzt keine ärztliche Beratung, Diagnose oder Behandlung und darf nicht zur Verhütung verwendet werden.</p>
+
+    <h3>10. Änderungen</h3>
+    <p>Wenn Funktionen wie Konten oder In-App-Käufe hinzukommen, wird diese Erklärung aktualisiert und die Änderung in der App angekündigt. Weicht eine Übersetzung vom türkischen Text ab, ist der türkische Text maßgeblich.</p>
+  </section>
+
+  <!-- ───────────────────────── Français ───────────────────────── -->
+  <section id="fr" lang="fr">
+    <h2>Politique de confidentialité</h2>
+    <p>Cette politique explique comment l’app Döngüm (« l’App »), développée par Ddmo, traite vos données. Responsable du traitement : Ddmo (développeur indépendant), contact : <a href="mailto:kocagozoguzalp@gmail.com">kocagozoguzalp@gmail.com</a>.</p>
+
+    <h3>1. En bref</h3>
+    <ul>
+      <li>Aucun compte n’est nécessaire. Vos données de règles, symptômes, humeur, température et notes sont enregistrées <strong>uniquement sur votre téléphone</strong> et ne sont jamais envoyées à nous ni à un autre serveur.</li>
+      <li>Les prévisions sont calculées sur votre téléphone.</li>
+      <li>Avec le partage facultatif avec votre partenaire, le résumé est chiffré de bout en bout ; notre serveur ne peut pas le lire.</li>
+      <li><strong>La version iPhone ne contient pas de publicité</strong> et ne collecte aucune donnée. La version Android affiche des publicités Google AdMob ; vos données de santé ne sont <strong>jamais</strong> ajoutées aux requêtes publicitaires.</li>
+    </ul>
+
+    <h3>2. Données enregistrées sur votre téléphone</h3>
+    <p>Vos données de cycle et quotidiennes ainsi que vos réglages (thème, langue, rappels) sont conservés dans l’espace de stockage privé de l’App sur votre téléphone. Nous n’y avons pas accès. Si la sauvegarde automatique de votre téléphone est activée (sauvegarde Google sur Android, sauvegarde iCloud sur iPhone), ces données peuvent y être incluses ; cette sauvegarde est soumise aux conditions du fournisseur et peut être désactivée dans les réglages du téléphone.</p>
+    <p>Avec Réglages &gt; « Exporter les données », vous pouvez enregistrer vos données dans un fichier. Le fichier n’est créé que sur votre demande et c’est vous qui l’envoyez à l’endroit choisi dans le menu de partage du téléphone (par ex. Google Drive, e-mail) ; l’App ne l’envoie jamais d’elle-même. Le fichier n’est pas chiffré et contient des données de santé.</p>
+    <p>Le verrouillage de l’app utilise le verrouillage d’écran de votre téléphone (empreinte, visage, code) ; vos données biométriques ne sont jamais transmises à l’App ni à nous.</p>
+
+    <h3>3. Publicité (Android uniquement, Google AdMob)</h3>
+    <p>La version iPhone ne contient ni publicité ni bibliothèque publicitaire. La version Android utilise Google AdMob pour afficher des publicités. AdMob peut collecter des données telles que votre identifiant publicitaire, votre adresse IP (pour en déduire une localisation approximative), des informations sur l’appareil et l’app et vos interactions avec les publicités, conformément aux <a href="https://policies.google.com/privacy">Règles de confidentialité</a> de Google. Les utilisateurs de l’Espace économique européen, du Royaume-Uni et de Suisse voient le formulaire de consentement de Google au premier lancement ; si vous refusez la publicité personnalisée, des publicités non personnalisées (limitées) sont affichées. Vous pouvez modifier votre choix dans Réglages &gt; Confidentialité &gt; « Choix de confidentialité publicitaire ». Vous pouvez réinitialiser ou supprimer votre identifiant publicitaire dans les réglages du téléphone.</p>
+
+    <h3>4. Partage avec le partenaire (facultatif)</h3>
+    <p>Si vous utilisez cette fonction, un bref résumé de votre cycle (jour du cycle, phase, période des prochaines règles, fenêtre de fertilité ; humeur et symptômes du jour uniquement si vous l’autorisez) est partagé avec votre partenaire. Vos notes, votre température, votre flux et vos données passées ne sont <strong>jamais</strong> partagés.</p>
+    <p>Le résumé est <strong>chiffré de bout en bout</strong> sur votre téléphone (AES-256-GCM). La clé se trouve uniquement dans le code d’invitation que vous envoyez à votre partenaire et n’est jamais transmise à notre serveur ; notre serveur <strong>ne peut donc pas lire</strong> le résumé. Le serveur conserve uniquement : un identifiant d’appareil anonyme généré aléatoirement, une empreinte irréversible de sa clé d’accès, le lien de partage et le dernier résumé chiffré. Aucun nom, e-mail ni numéro de téléphone n’est conservé et aucun compte n’est nécessaire. Aucun historique n’est conservé ; seul le dernier résumé l’est.</p>
+    <p>Le serveur est situé dans un centre de données en Turquie. Votre adresse IP n’est utilisée que brièvement pendant une requête pour prévenir les abus (limitation du débit) et n’est pas conservée. Lorsque vous arrêtez le partage ou que votre partenaire se déconnecte, les données concernées sont supprimées immédiatement. Vous pouvez supprimer toutes vos données du serveur dans l’App, sous Partenaire &gt; « Supprimer mes données du serveur » ; les données inutilisées pendant 13 mois sont supprimées automatiquement.</p>
+
+    <h3>5. Notifications</h3>
+    <p>Les rappels sont des notifications locales programmées sur votre téléphone ; aucun serveur n’intervient. Par défaut, le texte indique l’objet du rappel (par ex. « Vos règles sont prévues dans 2 jours ») ; si vous ne voulez pas que cela apparaisse sur l’écran verrouillé, activez Réglages &gt; Rappels &gt; « Masquer le texte des rappels » pour un texte neutre.</p>
+
+    <h3>6. Supprimer vos données</h3>
+    <p>Utilisez Réglages &gt; « Supprimer toutes les données » pour effacer définitivement vos données. Désinstaller l’App supprime aussi toutes ses données sur votre téléphone. Nous ne détenons aucune donnée de santé lisible vous concernant.</p>
+
+    <h3>7. Vos droits</h3>
+    <p>En vertu du RGPD et de la loi turque (KVKK), vous disposez d’un droit d’accès, de rectification et d’effacement de vos données, d’un droit d’opposition au traitement et du droit d’introduire une réclamation auprès de votre autorité de protection des données (en France, la CNIL). Vos données étant sur votre téléphone, vous pouvez exercer la plupart de ces droits directement dans l’App ; pour les données publicitaires, vous pouvez contacter Google. Écrivez-nous pour toute question.</p>
+
+    <h3>8. Enfants</h3>
+    <p>L’App ne s’adresse pas aux enfants de moins de 13 ans.</p>
+
+    <h3>9. Avertissement médical</h3>
+    <p>Döngüm sert uniquement au suivi personnel. L’App ne remplace pas un avis, un diagnostic ou un traitement médical et ne doit pas être utilisée comme méthode de contraception.</p>
+
+    <h3>10. Modifications</h3>
+    <p>Lorsque des fonctionnalités comme des comptes ou des achats intégrés seront ajoutées, cette politique sera mise à jour et le changement annoncé dans l’App. En cas de différence entre une traduction et le texte turc, le texte turc prévaut.</p>
+  </section>
+
+  <!-- ───────────────────────── Italiano ───────────────────────── -->
+  <section id="it" lang="it">
+    <h2>Informativa sulla privacy</h2>
+    <p>Questa informativa spiega come l’app Döngüm (“App”), sviluppata da Ddmo, tratta i tuoi dati. Titolare del trattamento: Ddmo (sviluppatore individuale), contatto: <a href="mailto:kocagozoguzalp@gmail.com">kocagozoguzalp@gmail.com</a>.</p>
+
+    <h3>1. In breve</h3>
+    <ul>
+      <li>Non serve un account. I tuoi dati su mestruazioni, sintomi, umore, temperatura e note sono salvati <strong>solo sul tuo telefono</strong> e non vengono mai inviati a noi né ad altri server.</li>
+      <li>Le previsioni vengono calcolate sul tuo telefono.</li>
+      <li>Con la condivisione facoltativa con il partner, il riepilogo è crittografato end-to-end; il nostro server non può leggerlo.</li>
+      <li><strong>La versione per iPhone non ha pubblicità</strong> e non raccoglie dati. La versione per Android mostra annunci Google AdMob; i tuoi dati sanitari <strong>non vengono mai</strong> aggiunti alle richieste di annunci.</li>
+    </ul>
+
+    <h3>2. Dati salvati sul tuo telefono</h3>
+    <p>I tuoi dati sui cicli e giornalieri e le tue impostazioni (tema, lingua, promemoria) sono conservati nella memoria privata dell’App sul tuo telefono. Non possiamo accedervi. Se il backup automatico del telefono è attivo (backup Google su Android, backup iCloud su iPhone), questi dati possono esservi inclusi; tale backup è soggetto ai termini del fornitore e può essere disattivato nelle impostazioni del telefono.</p>
+    <p>Con Impostazioni &gt; "Esporta i dati" puoi salvare i tuoi dati in un file. Il file viene creato solo su tua richiesta e sei tu a inviarlo dove scegli tramite il menu di condivisione del telefono (ad es. Google Drive, e-mail); l’App non lo invia mai da sola. Il file non è crittografato e contiene dati sanitari.</p>
+    <p>Il blocco app usa il blocco schermo del telefono (impronta, volto, PIN); i tuoi dati biometrici non vengono mai condivisi con l’App né con noi.</p>
+
+    <h3>3. Pubblicità (solo Android, Google AdMob)</h3>
+    <p>La versione per iPhone non contiene pubblicità né librerie pubblicitarie. La versione per Android usa Google AdMob per mostrare annunci. AdMob può raccogliere dati come l’ID pubblicità, l’indirizzo IP (per stimare la posizione approssimativa), informazioni sul dispositivo e sull’app e interazioni con gli annunci, secondo le <a href="https://policies.google.com/privacy">Norme sulla privacy</a> di Google. Agli utenti dello Spazio economico europeo, del Regno Unito e della Svizzera viene mostrato il modulo di consenso di Google al primo avvio; se rifiuti gli annunci personalizzati, vengono mostrati annunci non personalizzati (limitati). Puoi modificare la tua scelta in Impostazioni &gt; Privacy &gt; "Scelte sulla privacy degli annunci". Puoi reimpostare o eliminare l’ID pubblicità nelle impostazioni del telefono.</p>
+
+    <h3>4. Condivisione con il partner (facoltativa)</h3>
+    <p>Se usi questa funzione, un breve riepilogo del tuo ciclo (giorno del ciclo, fase, intervallo delle prossime mestruazioni, finestra fertile; umore e sintomi di oggi solo se lo consenti) viene condiviso con il partner. Note, temperatura, flusso e dati passati <strong>non vengono mai</strong> condivisi.</p>
+    <p>Il riepilogo è <strong>crittografato end-to-end</strong> sul tuo telefono (AES-256-GCM). La chiave si trova solo nel codice di invito che invii al partner e non viene mai inviata al nostro server; per questo il nostro server <strong>non può leggere</strong> il riepilogo. Il server conserva solo: un ID dispositivo anonimo generato casualmente, un hash irreversibile della sua chiave di accesso, il collegamento di condivisione e l’ultimo riepilogo crittografato. Non vengono conservati nome, e-mail o numero di telefono e non serve un account. Non c’è cronologia; viene conservato solo l’ultimo riepilogo.</p>
+    <p>Il server si trova in un data center in Turchia. Il tuo indirizzo IP viene usato solo momentaneamente durante una richiesta per prevenire abusi (limitazione delle richieste) e non viene conservato. Quando interrompi la condivisione o il partner si scollega, i dati relativi vengono eliminati immediatamente. Puoi eliminare tutti i tuoi dati dal server nell’App, in Partner &gt; "Elimina i miei dati dal server"; i dati non usati per 13 mesi vengono eliminati automaticamente.</p>
+
+    <h3>5. Notifiche</h3>
+    <p>I promemoria sono notifiche locali programmate sul tuo telefono; non viene usato alcun server. Per impostazione predefinita il testo indica l’argomento del promemoria (ad es. "Mancano 2 giorni alle mestruazioni"); se non vuoi che compaia nella schermata di blocco, attiva Impostazioni &gt; Promemoria &gt; "Nascondi il testo dei promemoria" per un testo neutro.</p>
+
+    <h3>6. Eliminare i tuoi dati</h3>
+    <p>Usa Impostazioni &gt; "Elimina tutti i dati" per cancellare definitivamente i tuoi dati. Anche disinstallare l’App elimina tutti i suoi dati dal telefono. Non conserviamo alcun dato sanitario leggibile che ti riguardi.</p>
+
+    <h3>7. I tuoi diritti</h3>
+    <p>Ai sensi del GDPR e della legge turca (KVKK) hai il diritto di accedere ai tuoi dati, rettificarli e cancellarli, di opporti al trattamento e di proporre reclamo all’autorità di controllo (in Italia, il Garante per la protezione dei dati personali). Poiché i tuoi dati sono sul telefono, puoi esercitare la maggior parte di questi diritti direttamente nell’App; per i dati pubblicitari puoi rivolgerti a Google. Scrivici per qualsiasi domanda.</p>
+
+    <h3>8. Minori</h3>
+    <p>L’App non è destinata ai minori di 13 anni.</p>
+
+    <h3>9. Avvertenza medica</h3>
+    <p>Döngüm serve solo per il monitoraggio personale. Non sostituisce consigli, diagnosi o cure mediche e non deve essere usata come metodo contraccettivo.</p>
+
+    <h3>10. Modifiche</h3>
+    <p>Quando verranno aggiunte funzioni come account o acquisti in-app, questa informativa sarà aggiornata e la modifica sarà annunciata nell’App. In caso di differenze tra una traduzione e il testo turco, prevale il testo turco.</p>
+  </section>
+
+  <!-- ───────────────────────── العربية ───────────────────────── -->
+  <section id="ar" lang="ar" dir="rtl">
+    <h2>سياسة الخصوصية</h2>
+    <p>توضح هذه السياسة كيف يتعامل تطبيق Döngüm ("التطبيق")، الذي طوّره Ddmo، مع بياناتك. المسؤول عن البيانات: Ddmo (مطوّر فردي)، للتواصل: <a href="mailto:kocagozoguzalp@gmail.com">kocagozoguzalp@gmail.com</a>.</p>
+
+    <h3>1. باختصار</h3>
+    <ul>
+      <li>لا تحتاجين إلى حساب. تُحفظ تسجيلات الدورة والأعراض والمزاج والحرارة والملاحظات <strong>على هاتفك فقط</strong> ولا تُرسل إلينا ولا إلى أي خادم آخر.</li>
+      <li>تُحسب التوقعات على هاتفك.</li>
+      <li>عند استخدام المشاركة الاختيارية مع الشريك، يُشفَّر الملخص تشفيرًا تامًا بين الطرفين؛ ولا يستطيع خادمنا قراءته.</li>
+      <li><strong>نسخة iPhone خالية من الإعلانات</strong> ولا تجمع أي بيانات. تعرض نسخة Android إعلانات Google AdMob؛ ولا تُضاف بياناتك الصحية إلى طلبات الإعلانات <strong>أبدًا</strong>.</li>
+    </ul>
+
+    <h3>2. البيانات المحفوظة على هاتفك</h3>
+    <p>تُحفظ تسجيلات الدورة واليوميات وإعداداتك (السمة واللغة والتذكيرات) في مساحة التخزين الخاصة بالتطبيق على هاتفك. لا يمكننا الوصول إليها. إذا كان النسخ الاحتياطي التلقائي مفعّلًا على هاتفك (نسخ Google الاحتياطي على Android أو نسخ iCloud الاحتياطي على iPhone)، فقد تُضمَّن هذه البيانات فيه؛ ويخضع هذا النسخ لشروط الجهة المقدّمة له ويمكن إيقافه من إعدادات الهاتف.</p>
+    <p>من الإعدادات &gt; "تصدير البيانات" يمكنك حفظ تسجيلاتك في ملف. لا يُنشأ الملف إلا عندما تطلبينه، وأنتِ من ترسله إلى المكان الذي تختارينه من قائمة المشاركة في الهاتف (مثل Google Drive أو البريد الإلكتروني)؛ ولا يرسله التطبيق بنفسه إلى أي مكان. الملف غير مشفّر ويحتوي على معلومات صحية.</p>
+    <p>يستخدم قفل التطبيق قفل الشاشة في هاتفك (البصمة أو الوجه أو الرمز)؛ ولا تُشارك بياناتك البيومترية مع التطبيق ولا معنا.</p>
+
+    <h3>3. الإعلانات (Android فقط، Google AdMob)</h3>
+    <p>لا تحتوي نسخة iPhone على إعلانات ولا على مكتبة إعلانات. تستخدم نسخة Android خدمة Google AdMob لعرض الإعلانات. قد تجمع AdMob بيانات مثل معرّف الإعلانات وعنوان IP (لتقدير الموقع التقريبي) ومعلومات الجهاز والتطبيق والتفاعل مع الإعلانات، وفق <a href="https://policies.google.com/privacy">سياسة الخصوصية</a> لدى Google. يظهر نموذج موافقة Google عند أول تشغيل للمستخدمين في المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا؛ وإذا رفضتِ الإعلانات المخصّصة، تُعرض إعلانات غير مخصّصة (محدودة). يمكنك تغيير اختيارك من الإعدادات &gt; الخصوصية &gt; "خيارات خصوصية الإعلانات". ويمكنك إعادة تعيين معرّف الإعلانات أو حذفه من إعدادات الهاتف.</p>
+
+    <h3>4. المشاركة مع الشريك (اختيارية)</h3>
+    <p>إذا استخدمتِ هذه الميزة، يُشارك مع شريكك ملخص قصير لدورتك (يوم الدورة، المرحلة، موعد الدورة التالية، نافذة الخصوبة؛ ومزاج اليوم وأعراضه فقط إذا سمحتِ بذلك). لا تتم مشاركة ملاحظاتك أو حرارتك أو شدة النزيف أو تسجيلاتك السابقة <strong>أبدًا</strong>.</p>
+    <p>يُشفَّر الملخص <strong>تشفيرًا تامًا بين الطرفين</strong> على هاتفك (AES-256-GCM). المفتاح موجود فقط في رمز الدعوة الذي ترسلينه إلى شريكك ولا يُرسل إلى خادمنا أبدًا؛ لذلك <strong>لا يستطيع</strong> خادمنا قراءة الملخص. لا يحتفظ الخادم إلا بما يلي: معرّف جهاز مجهول يُنشأ عشوائيًا، وقيمة تجزئة غير قابلة للعكس لمفتاح الوصول، ورابط المشاركة، وآخر ملخص مشفّر. لا يُحفظ أي اسم أو بريد إلكتروني أو رقم هاتف، ولا حاجة إلى حساب. لا يُحفظ أي سجل سابق؛ يُحفظ آخر ملخص فقط.</p>
+    <p>يقع الخادم في مركز بيانات في تركيا. يُستخدم عنوان IP الخاص بك لحظيًا فقط أثناء الطلب لمنع إساءة الاستخدام (تحديد عدد الطلبات) ولا يُحفظ. عند إيقاف المشاركة أو قطع شريكك للاتصال، تُحذف البيانات المتعلقة فورًا. يمكنك حذف كل بياناتك من الخادم في التطبيق من الشريك &gt; "حذف بياناتي من الخادم"؛ وتُحذف تلقائيًا السجلات غير المستخدمة لمدة 13 شهرًا.</p>
+
+    <h3>5. الإشعارات</h3>
+    <p>التذكيرات إشعارات محلية تُجدول على هاتفك؛ ولا يُستخدم أي خادم. افتراضيًا يذكر النص موضوع التذكير (مثل "باقٍ يومان على دورتك")؛ وإذا كنتِ لا تريدين ظهوره على شاشة القفل، فعّلي الإعدادات &gt; التذكيرات &gt; "إخفاء نص التذكيرات" لاستخدام نص محايد.</p>
+
+    <h3>6. حذف بياناتك</h3>
+    <p>استخدمي الإعدادات &gt; "حذف كل البيانات" لحذف تسجيلاتك نهائيًا. كما يؤدي حذف التطبيق إلى حذف كل بياناته من هاتفك. لا نحتفظ بأي بيانات صحية مقروءة عنك.</p>
+
+    <h3>7. حقوقك</h3>
+    <p>بموجب اللائحة العامة لحماية البيانات (GDPR) للمستخدمين في أوروبا، والقانون التركي لحماية البيانات الشخصية (KVKK)، وقوانين حماية البيانات المعمول بها في بلدك، يحق لك الوصول إلى بياناتك وتصحيحها وحذفها والاعتراض على معالجتها وتقديم شكوى إلى جهة حماية البيانات المختصة. ولأن تسجيلاتك موجودة على هاتفك، يمكنك ممارسة معظم هذه الحقوق مباشرة من التطبيق؛ أما بيانات الإعلانات فيمكنك التواصل بشأنها مع Google. راسلينا عبر البريد الإلكتروني لأي سؤال.</p>
+
+    <h3>8. الأطفال</h3>
+    <p>التطبيق غير موجّه للأطفال دون 13 عامًا.</p>
+
+    <h3>9. تنبيه طبي</h3>
+    <p>تطبيق Döngüm للمتابعة الشخصية فقط. لا يغني عن الاستشارة أو التشخيص أو العلاج الطبي، ولا يجوز استخدامه وسيلةً لمنع الحمل.</p>
+
+    <h3>10. التغييرات</h3>
+    <p>عند إضافة ميزات مثل الحسابات أو المشتريات داخل التطبيق، ستُحدَّث هذه السياسة ويُعلن عن التغيير داخل التطبيق. إذا اختلفت ترجمة عن النص التركي، يُعتمد النص التركي.</p>
   </section>
 </main>
+<script>
+  // Bağlantı belirli bir dile işaret etmiyorsa tarayıcı diline göre ilgili bölüme git.
+  (function () {
+    if (location.hash) return;
+    var map = { tr: "tr", en: "en", es: "es", pt: "pt", de: "de", fr: "fr", it: "it", ar: "ar" };
+    var lang = (navigator.language || "").slice(0, 2).toLowerCase();
+    var id = map[lang];
+    if (id && id !== "tr") {
+      var el = document.getElementById(id);
+      if (el) el.scrollIntoView();
+    }
+  })();
+</script>
 </body>
 </html>
