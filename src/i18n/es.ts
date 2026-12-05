@@ -429,7 +429,7 @@ export const es: Messages = {
       "Tus registros se guardan solo en este teléfono y nunca se envían a un servidor. Si desinstalas la app se eliminan; si la copia de seguridad de tu teléfono está activada, se restauran en un teléfono nuevo.",
     exportData: "Exportar registros",
     exportHint:
-      "Guarda tus registros en un archivo y envíalo a Drive, a tu correo o a tu nuevo teléfono. El archivo no está cifrado y contiene datos de salud; guárdalo en un lugar de confianza.",
+      "Guarda tus registros en un archivo y envíalo a tu almacenamiento en la nube, a tu correo o a tu nuevo teléfono. El archivo no está cifrado y contiene datos de salud; guárdalo en un lugar de confianza.",
     exportTitle: "Copia de seguridad de Döngüm",
     importData: "Restaurar desde archivo",
     importTitle: "¿Restaurar esta copia?",

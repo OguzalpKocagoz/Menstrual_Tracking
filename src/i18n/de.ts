@@ -428,7 +428,7 @@ export const de: Messages = {
       "Deine Einträge werden nur auf diesem Handy gespeichert und nie an einen Server gesendet. Wenn du die App deinstallierst, werden sie gelöscht; ist die Datensicherung deines Handys aktiv, werden sie auf einem neuen Handy wiederhergestellt.",
     exportData: "Einträge exportieren",
     exportHint:
-      "Speichere deine Einträge in einer Datei und schick sie an Drive, deine E-Mail oder dein neues Handy. Die Datei ist nicht verschlüsselt und enthält Gesundheitsdaten – bewahre sie an einem vertrauenswürdigen Ort auf.",
+      "Speichere deine Einträge in einer Datei und schick sie an deinen Cloud-Speicher, deine E-Mail oder dein neues Handy. Die Datei ist nicht verschlüsselt und enthält Gesundheitsdaten – bewahre sie an einem vertrauenswürdigen Ort auf.",
     exportTitle: "Döngüm-Sicherung",
     importData: "Aus Datei wiederherstellen",
     importTitle: "Diese Sicherung wiederherstellen?",

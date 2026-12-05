@@ -430,7 +430,7 @@ export const fr: Messages = {
       "Vos données sont enregistrées uniquement sur ce téléphone et jamais envoyées à un serveur. Désinstaller l’app les supprime ; si la sauvegarde de votre téléphone est activée, elles sont restaurées sur un nouveau téléphone.",
     exportData: "Exporter les données",
     exportHint:
-      "Enregistrez vos données dans un fichier et envoyez-le vers Drive, votre e-mail ou votre nouveau téléphone. Le fichier n’est pas chiffré et contient des données de santé : gardez-le dans un endroit sûr.",
+      "Enregistrez vos données dans un fichier et envoyez-le vers votre stockage en ligne, votre e-mail ou votre nouveau téléphone. Le fichier n’est pas chiffré et contient des données de santé : gardez-le dans un endroit sûr.",
     exportTitle: "Sauvegarde Döngüm",
     importData: "Restaurer depuis un fichier",
     importTitle: "Restaurer cette sauvegarde ?",

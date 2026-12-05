@@ -428,7 +428,7 @@ export const it: Messages = {
       "I tuoi dati sono salvati solo su questo telefono e non vengono mai inviati a un server. Disinstallando l’app vengono eliminati; se il backup del telefono è attivo, vengono ripristinati su un nuovo telefono.",
     exportData: "Esporta i dati",
     exportHint:
-      "Salva i tuoi dati in un file e invialo a Drive, alla tua e-mail o al nuovo telefono. Il file non è crittografato e contiene dati sanitari: conservalo in un posto sicuro.",
+      "Salva i tuoi dati in un file e invialo al tuo archivio cloud, alla tua e-mail o al nuovo telefono. Il file non è crittografato e contiene dati sanitari: conservalo in un posto sicuro.",
     exportTitle: "Backup di Döngüm",
     importData: "Ripristina da file",
     importTitle: "Ripristinare questo backup?",

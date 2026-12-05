@@ -451,10 +451,10 @@ export const tr = {
     permissionDenied: "Bildirim izni verilmedi. Telefonun ayarlarından Döngüm için bildirimlere izin ver.",
     data: "Verilerin",
     dataHint:
-      "Kayıtların yalnızca bu telefonda saklanır, hiçbir sunucuya gönderilmez. Uygulamayı silersen kayıtlar da silinir; telefonunun Google yedeği açıksa yeni telefona geri yüklenir.",
+      "Kayıtların yalnızca bu telefonda saklanır, hiçbir sunucuya gönderilmez. Uygulamayı silersen kayıtlar da silinir; telefonunun otomatik yedeklemesi açıksa yeni telefona geri yüklenir.",
     exportData: "Kayıtları dışa aktar",
     exportHint:
-      "Kayıtlarını bir dosyaya kaydedip Drive'a, e-postana ya da yeni telefonuna gönderebilirsin. Dosya şifresiz; sağlık bilgilerin içerdiği için güvendiğin bir yerde sakla.",
+      "Kayıtlarını bir dosyaya kaydedip bulut depolamana, e-postana ya da yeni telefonuna gönderebilirsin. Dosya şifresiz; sağlık bilgilerin içerdiği için güvendiğin bir yerde sakla.",
     exportTitle: "Döngüm yedeği",
     importData: "Dosyadan geri yükle",
     importTitle: "Yedek geri yüklensin mi?",
@@ -501,13 +501,13 @@ export const tr = {
     monthly: "Aylık",
     yearly: "Yıllık",
     bestValue: "En avantajlı",
-    priceFromStore: "Fiyat Google Play'de görünür",
+    priceFromStore: "Fiyat uygulama mağazasında görünür",
     trial: "İlk 7 gün ücretsiz. Deneme bitmeden iptal edersen ücret alınmaz.",
     subscribe: "7 gün ücretsiz dene",
-    comingSoon: "Satın alma, uygulama Google Play'de yayınlandığında açılacak.",
+    comingSoon: "Satın alma, uygulama mağazada yayınlandığında açılacak.",
     restore: "Satın alımları geri yükle",
     terms:
-      "Abonelik, iptal edilene kadar seçtiğin dönemin sonunda otomatik yenilenir. Google Play > Abonelikler'den istediğin zaman iptal edebilirsin.",
+      "Abonelik, iptal edilene kadar seçtiğin dönemin sonunda otomatik yenilenir. Uygulama mağazasının abonelik ayarlarından istediğin zaman iptal edebilirsin.",
     active: "Premium aktif. Bütün özellikler açık.",
   },
 };

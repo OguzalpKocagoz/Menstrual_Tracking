@@ -1,8 +1,14 @@
 # App Store bilgileri (iOS)
 
-App Store Connect'e elle girilecek metinler ve formlar. Açıklama metni Google
-Play ile aynı (`listing.md` → "Tam açıklama"); burada yalnızca App Store'a
-özgü alanlar var.
+App Store Connect'e elle girilecek metinler ve formlar. Açıklama metni
+`listing.md` → "Tam açıklama" ile aynı; burada yalnızca App Store'a özgü
+alanlar var.
+
+> **Dikkat (Apple kuralı 2.3.10):** App Store metinlerinde, ekran
+> görüntülerinde ve iPhone'da görünen uygulama metinlerinde Android, Google
+> Play, Google Drive gibi başka platform adları geçmemeli; reklamdan da söz
+> edilmemeli (iPhone sürümünde reklam yok). Açıklamayı yapıştırmadan önce
+> bu kelimeler için kontrol et.
 
 Görseller:
 - Uygulama simgesi: `assets/icon.png` (1024×1024, derlemeden otomatik gelir)

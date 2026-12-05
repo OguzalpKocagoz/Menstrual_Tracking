@@ -428,7 +428,7 @@ export const ptBR: Messages = {
       "Seus registros ficam salvos apenas neste celular e nunca são enviados a um servidor. Desinstalar o app apaga os registros; se o backup do seu celular estiver ativado, eles são restaurados em um novo aparelho.",
     exportData: "Exportar registros",
     exportHint:
-      "Salve seus registros em um arquivo e envie para o Drive, seu e-mail ou seu novo celular. O arquivo não é criptografado e contém dados de saúde; guarde-o em um lugar de confiança.",
+      "Salve seus registros em um arquivo e envie para seu armazenamento na nuvem, seu e-mail ou seu novo celular. O arquivo não é criptografado e contém dados de saúde; guarde-o em um lugar de confiança.",
     exportTitle: "Backup do Döngüm",
     importData: "Restaurar de um arquivo",
     importTitle: "Restaurar este backup?",

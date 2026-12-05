@@ -420,10 +420,10 @@ export const en: Messages = {
     permissionDenied: "Notifications aren't allowed. Allow notifications for Döngüm in your phone's settings.",
     data: "Your data",
     dataHint:
-      "Your entries are stored only on this phone and never sent to a server. Uninstalling the app deletes them; if your phone's Google backup is on, they're restored on a new phone.",
+      "Your entries are stored only on this phone and never sent to a server. Uninstalling the app deletes them; if your phone's automatic backup is on, they're restored on a new phone.",
     exportData: "Export entries",
     exportHint:
-      "Save your entries to a file and send it to Drive, your email or your new phone. The file is not encrypted and contains health information, so keep it somewhere you trust.",
+      "Save your entries to a file and send it to your cloud storage, your email or your new phone. The file is not encrypted and contains health information, so keep it somewhere you trust.",
     exportTitle: "Döngüm backup",
     importData: "Restore from file",
     importTitle: "Restore this backup?",
@@ -465,13 +465,13 @@ export const en: Messages = {
     monthly: "Monthly",
     yearly: "Yearly",
     bestValue: "Best value",
-    priceFromStore: "Price shown on Google Play",
+    priceFromStore: "Price shown in the app store",
     trial: "First 7 days free. Cancel before the trial ends and you won't be charged.",
     subscribe: "Try 7 days free",
-    comingSoon: "Purchases open once the app is live on Google Play.",
+    comingSoon: "Purchases open once the app is live in the store.",
     restore: "Restore purchases",
     terms:
-      "Your subscription renews automatically at the end of each period until you cancel. Cancel anytime in Google Play > Subscriptions.",
+      "Your subscription renews automatically at the end of each period until you cancel. Cancel anytime in your app store's subscription settings.",
     active: "Premium is active. Every feature is unlocked.",
   },
 };
