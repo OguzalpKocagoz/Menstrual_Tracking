@@ -46,7 +46,7 @@ Görseller:
 | İkincil kategori | Tıp (Medical) — isteğe bağlı |
 | Fiyat | Ücretsiz |
 | Uygulama içi satın alma | Yok |
-| Gizlilik politikası URL'si | https://oguzalpkocagoz.github.io/Menstrual_Tracking/privacy.html |
+| Gizlilik politikası URL'si | https://oguzalpkocagoz.github.io/Menstrual_Tracking/privacy-ios.html (iPhone'a özel; Android, Google ve reklam geçmez) |
 | Destek URL'si | Aynı adres ya da `mailto:` yerine bir web sayfası (Apple web adresi ister) |
 | Telif hakkı | `2026 Oğuzalp Kocagöz` |
 
