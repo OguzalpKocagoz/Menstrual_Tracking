@@ -1,5 +1,7 @@
 # Google Play mağaza bilgileri
 
+Diğer diller: `translations.md`.
+
 Bu dosya Play Console'a elle girilecek metinleri ve formların nasıl
 doldurulacağını tutar. Görseller bu klasörde:
 
@@ -34,6 +36,7 @@ Hesap açman gerekmez. Adet, belirti, ruh hâli ve notların yalnızca telefonun
 
 NELER YAPABİLİRSİN
 • Adetinin başladığı ve bittiği günü tek dokunuşla işaretle
+• Geçmiş reglerini takvimden ekle, tahminler ilk günden isabetli olsun
 • Sıradaki adetini, doğurgan pencereni ve tahmini yumurtlama gününü gör
 • Tahmin tek tarih değil, döngülerine göre bir aralık olarak gösterilir; güven düzeyini ve nasıl hesaplandığını görürsün
 • Kayıtların yayımlanmış klinik sınırların (FIGO, ACOG) dışına çıkarsa kaynağıyla birlikte bilgi verilir (teşhis değildir)
@@ -44,7 +47,7 @@ NELER YAPABİLİRSİN
 • Günlük hap hatırlatması kur
 • Hatırlatmaların metnini tek dokunuşla gizleyebilirsin; kilit ekranında kimse bir şey anlamaz
 • Gül, Lavanta, Okyanus, Orman ve Aurora temaları; her temanın kendi kayan şekilleri
-• Türkçe ve İngilizce
+• 9 dilde kullanılabilir
 
 ÖNEMLİ
 Döngüm yalnızca kişisel takip amaçlıdır; tıbbi tavsiye, teşhis veya tedavinin yerine geçmez. Tahminler yaklaşıktır ve doğum kontrolü yöntemi olarak kullanılamaz. Sağlığınla ilgili kararlar için bir doktora danış.
@@ -76,6 +79,7 @@ No account needed. Your periods, symptoms, moods and notes are stored only on yo
 
 WHAT YOU CAN DO
 • Mark the start and end of your period with one tap
+• Add past periods on the calendar so predictions are accurate from day one
 • See your next period, fertile window and predicted ovulation
 • Predictions are shown as a range based on your own cycles, with a confidence level and an explanation of how they are calculated
 • If your entries fall outside published clinical ranges (FIGO, ACOG), you get a note with the source (not a diagnosis)
@@ -86,7 +90,7 @@ WHAT YOU CAN DO
 • Set a daily pill reminder
 • Hide reminder text with one tap so nothing personal shows on your lock screen
 • Rose, Lavender, Ocean, Forest and Aurora themes, each with its own drifting shapes
-• English and Turkish
+• Available in 9 languages
 
 IMPORTANT
 Döngüm is for personal tracking only and is not a substitute for medical advice, diagnosis or treatment. Predictions are estimates and must not be used as a method of birth control. Talk to a doctor about decisions regarding your health.
