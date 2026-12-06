@@ -143,9 +143,11 @@ describe("tahmin", () => {
     expect(predictUpcomingPeriods([], computeCycleStats([]), 3, "2026-07-10")).toEqual([]);
   });
 
-  it("süresi geçmiş tahminleri atlar", () => {
-    const [next] = predictUpcomingPeriods(REGULAR_CYCLES, stats, 1, "2026-09-01");
-    expect(next?.startDate).toBe("2026-09-20");
+  it("geciken adetin tahminini kaybetmez, sonrakileri bugünden kaydırır", () => {
+    // Beklenen 26 Temmuz; 1 Eylül'e kadar yeni başlangıç girilmedi → 37 gün gecikme.
+    const [next, after] = predictUpcomingPeriods(REGULAR_CYCLES, stats, 2, "2026-09-01");
+    expect(next?.startDate).toBe("2026-07-26");
+    expect(after?.startDate).toBe("2026-09-29");
   });
 
   it("gecikmiş ama süresi dolmamış tahmini elde tutar", () => {

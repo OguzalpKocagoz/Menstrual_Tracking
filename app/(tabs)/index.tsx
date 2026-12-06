@@ -37,7 +37,9 @@ function ringText(
 ): { title: string; subtitle: string | null } {
   const phase = overview.phase ? t.labels.phase[overview.phase] : null;
 
-  if (endedToday) return { title: t.today.endedToday, subtitle: phase };
+  // Bitiş günü reglin son günü sayılır, faz o gün hâlâ "adet"tir. "Bitti"
+  // dedikten hemen sonra altında "Adet" yazması geri dönmüş gibi görünüyordu.
+  if (endedToday) return { title: t.today.endedToday, subtitle: null };
   if (overview.isOnPeriod) return { title: t.today.onPeriod, subtitle: phase };
 
   const days = overview.daysUntilNextPeriod;

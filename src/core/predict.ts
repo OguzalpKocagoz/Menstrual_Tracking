@@ -134,18 +134,20 @@ export function predictUpcomingPeriods(
     Math.round(stats.medianCycleLength),
   );
 
-  const predictions: PeriodPrediction[] = [];
-  // Üst sınır, kullanıcı uzun süre kayıt girmediğinde döngünün sonsuza gitmemesi için.
-  const maxIterations = count + 60;
+  const first = buildPrediction(addDays(lastCycle.startDate, cycleLength), stats);
+  const predictions: PeriodPrediction[] = [first];
 
-  for (let step = 1; step <= maxIterations && predictions.length < count; step++) {
-    const startDate = addDays(lastCycle.startDate, cycleLength * step);
-    const prediction = buildPrediction(startDate, stats);
-    if (prediction.endDate < today) continue;
-    predictions.push(prediction);
+  // Beklenen adet gelmediyse (gecikme) tahmin listenin başında kalır, kaç gün
+  // geçerse geçsin: yeni bir başlangıç girilene kadar ekran "X gün gecikti"
+  // demeli. Önceden tahmin süresi dolunca atlanıyor, ekran birden "23 gün
+  // kaldı" diyor ve geçmiş bir takvime göre "bugün doğurgan" gösteriyordu.
+  // Sonraki tahminler, geciken adetin bugün başlayacağı varsayımıyla kaydırılır.
+  const nextAnchor = first.startDate < today ? today : first.startDate;
+  for (let step = 1; predictions.length < count; step++) {
+    predictions.push(buildPrediction(addDays(nextAnchor, cycleLength * step), stats));
   }
 
-  return predictions;
+  return predictions.slice(0, count);
 }
 
 /**
