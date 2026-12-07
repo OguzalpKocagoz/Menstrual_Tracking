@@ -3,6 +3,7 @@ import { UserError, type Cycle, type DailyLog, type ISODate } from "@/core";
 import {
   assertNoOverlap,
   assertPeriodRange,
+  assertStartAllowed,
   assertStartDate,
   capturePrediction,
   isEmptyLog,
@@ -153,13 +154,15 @@ export async function startPeriod(date: ISODate): Promise<Cycle> {
 
   const existing = await db.getFirstAsync<CycleRow>("SELECT * FROM cycles WHERE start_date = ?", date);
   if (existing) return toCycle(existing);
+  const cycles = await allCycles();
+  assertStartAllowed(date, cycles);
 
   const cycle: Cycle = {
     id: newId(),
     startDate: date,
     periodEndDate: null,
     notes: null,
-    predictedStartDate: capturePrediction(await allCycles(), date, today),
+    predictedStartDate: capturePrediction(cycles, date, today),
   };
   await db.runAsync(
     "INSERT INTO cycles (id, start_date, period_end_date, notes, predicted_start_date) VALUES (?, ?, NULL, NULL, ?)",
@@ -180,7 +183,9 @@ export async function addPastPeriod(startDate: ISODate, endDate: ISODate): Promi
   assertStartDate(startDate, today);
   assertStartDate(endDate, today);
   assertPeriodRange(startDate, endDate);
-  assertNoOverlap(startDate, endDate, await allCycles());
+  const cycles = await allCycles();
+  assertNoOverlap(startDate, endDate, cycles);
+  assertStartAllowed(startDate, cycles);
 
   const cycle: Cycle = { id: newId(), startDate, periodEndDate: endDate, notes: null, predictedStartDate: null };
   await db.runAsync(

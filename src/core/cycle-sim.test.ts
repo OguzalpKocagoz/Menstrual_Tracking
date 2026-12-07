@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildDayMarkers } from "./calendar";
 import { addDays } from "./date";
-import { buildCycleOverview, getCurrentCycle } from "./predict";
+import { buildCycleOverview, getCurrentCycle, getExtendableCycle, isTooSoonForNewPeriod } from "./predict";
 import type { Cycle } from "./types";
 
 /**
@@ -11,7 +11,7 @@ import type { Cycle } from "./types";
  */
 
 type Action =
-  | { day: number; op: "start" | "end" | "undo" }
+  | { day: number; op: "start" | "end" | "undo" | "extend" }
   | { day: number; op: "past"; start: number; end: number };
 
 const PHASE_ORDER = ["menstrual", "follicular", "ovulation", "luteal"];
@@ -27,13 +27,17 @@ function simulate(name: string, actions: Action[], totalDays: number): string[] 
     const today = addDays(BASE, day);
     for (const action of actions.filter((item) => item.day === day)) {
       if (action.op === "start") {
-        // Uygulama aynı gün ikinci başlangıcı yok sayar.
-        if (!cycles.some((cycle) => cycle.startDate === today)) {
+        // Uygulama aynı gün ikinci başlangıcı yok sayar, çok yakın başlangıcı reddeder.
+        if (!cycles.some((cycle) => cycle.startDate === today) && !isTooSoonForNewPeriod(today, cycles)) {
           cycles.push({ id: `c${id++}`, startDate: today, periodEndDate: null });
         }
       } else if (action.op === "end") {
         const latest = [...cycles].sort((a, b) => (a.startDate < b.startDate ? 1 : -1))[0];
         cycles = cycles.map((cycle) => (cycle.id === latest?.id ? { ...cycle, periodEndDate: today } : cycle));
+      } else if (action.op === "extend") {
+        const cycle = getExtendableCycle(today, cycles);
+        if (!cycle) issues.push(`${name} ${today}: uzatılabilecek regl yok`);
+        cycles = cycles.map((item) => (item.id === cycle?.id ? { ...item, periodEndDate: today } : item));
       } else if (action.op === "undo") {
         const current = getCurrentCycle(cycles, today);
         cycles = cycles.map((cycle) => (cycle.id === current?.id ? { ...cycle, periodEndDate: null } : cycle));
@@ -86,6 +90,8 @@ describe("döngü simülasyonu", () => {
       { day: 0, op: "past", start: -25, end: -20 },
       { day: 5, op: "start" }, { day: 10, op: "end" },
     ], 70],
+    ["bitti dedi, 2 gün daha sürdü", [{ day: 0, op: "start" }, { day: 3, op: "end" }, { day: 4, op: "extend" }, { day: 5, op: "extend" }, { day: 30, op: "start" }], 50],
+    ["bittikten sonra yanlışlıkla başladı", [{ day: 0, op: "start" }, { day: 4, op: "end" }, { day: 6, op: "start" }, { day: 9, op: "start" }, { day: 29, op: "start" }], 50],
     ["12 günü aşan açık regl", [{ day: 0, op: "start" }], 20],
     ["22 günlük kısa döngü", [
       { day: 0, op: "past", start: -44, end: -40 },
@@ -111,6 +117,9 @@ describe("döngü simülasyonu", () => {
         const lastDay = day + random(2, 10) - 1;
         const behaviour = random(0, 9);
         if (behaviour < 7) actions.push({ day: lastDay, op: "end" });
+        if (behaviour === 8) {
+          actions.push({ day: lastDay - 1, op: "end" }, { day: lastDay, op: "extend" }, { day: lastDay + 2, op: "start" });
+        }
         if (behaviour === 7) {
           actions.push({ day: lastDay, op: "end" }, { day: lastDay, op: "undo" }, { day: lastDay + 1, op: "end" });
         }

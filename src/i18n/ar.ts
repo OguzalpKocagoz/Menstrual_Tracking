@@ -70,6 +70,7 @@ export const ar: Messages = {
     temperatureRange: "يجب أن تكون الحرارة بين 34 و43 °C.",
     invalidBackup: "هذا الملف ليس نسخة احتياطية صالحة من Döngüm أو أنه تالف. لم يتم تغيير بياناتك.",
     periodOverlap: "تتداخل هذه التواريخ مع دورة أخرى مسجّلة.",
+    tooSoon: "لا يمكن أن تبدأ دورة جديدة إلا بعد 15 يومًا على الأقل من بداية الدورة السابقة. إذا كان النزيف مستمرًا، انقلي آخر يوم في الدورة السابقة إلى هذا اليوم.",
     lengthRange: (field, min, max) =>
       `يجب أن يكون ${field === "cycleLength" ? "طول الدورة" : "طول الحيض"} بين ${min} و${max} يومًا.`,
   },
@@ -308,6 +309,7 @@ export const ar: Messages = {
     late: (n) => `تأخرت دورتك ${days(n)}`,
     endMarkedToday: "حددتِ اليوم كآخر يوم.",
     undo: "تراجع",
+    stillBleedingHint: "هل ما زال النزيف مستمرًا؟ يمكنك نقل آخر يوم إلى اليوم.",
     periodEnded: "انتهت دورتي",
     periodStarted: "بدأت دورتي",
     nextPeriod: "الدورة التالية",

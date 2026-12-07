@@ -54,6 +54,7 @@ export const es: Messages = {
     temperatureRange: "La temperatura debe estar entre 34 y 43 °C.",
     invalidBackup: "Este archivo no es una copia de seguridad válida de Döngüm o está dañado. Tus registros no se han modificado.",
     periodOverlap: "Estas fechas coinciden con otro periodo que ya registraste.",
+    tooSoon: "Un nuevo periodo puede empezar al menos 15 días después del inicio del anterior. Si sigues sangrando, mueve aquí el último día del periodo anterior.",
     lengthRange: (field, min, max) =>
       `${field === "cycleLength" ? "La duración del ciclo" : "La duración del periodo"} debe estar entre ${min} y ${max} días.`,
   },
@@ -292,6 +293,7 @@ export const es: Messages = {
     late: (n) => `Tu periodo se retrasa ${plural(n, "día", "días")}`,
     endMarkedToday: "Marcaste hoy como último día.",
     undo: "Deshacer",
+    stillBleedingHint: "¿Sigues sangrando? Puedes mover el último día a hoy.",
     periodEnded: "Terminó mi periodo",
     periodStarted: "Empezó mi periodo",
     nextPeriod: "Próximo periodo",

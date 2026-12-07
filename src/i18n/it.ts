@@ -53,6 +53,7 @@ export const it: Messages = {
     temperatureRange: "La temperatura deve essere compresa tra 34 e 43 °C.",
     invalidBackup: "Questo file non è un backup valido di Döngüm o è danneggiato. I tuoi dati non sono stati modificati.",
     periodOverlap: "Queste date si sovrappongono a delle mestruazioni già registrate.",
+    tooSoon: "Un nuovo ciclo può iniziare almeno 15 giorni dopo l'inizio del precedente. Se il sanguinamento continua, sposta qui l'ultimo giorno del ciclo precedente.",
     lengthRange: (field, min, max) =>
       `${field === "cycleLength" ? "La durata del ciclo" : "La durata delle mestruazioni"} deve essere compresa tra ${min} e ${max} giorni.`,
   },
@@ -291,6 +292,7 @@ export const it: Messages = {
     late: (n) => `Le mestruazioni sono in ritardo di ${plural(n, "giorno", "giorni")}`,
     endMarkedToday: "Hai segnato oggi come ultimo giorno.",
     undo: "Annulla",
+    stillBleedingHint: "Sanguini ancora? Puoi spostare l'ultimo giorno a oggi.",
     periodEnded: "Le mestruazioni sono finite",
     periodStarted: "Le mestruazioni sono iniziate",
     nextPeriod: "Prossime mestruazioni",

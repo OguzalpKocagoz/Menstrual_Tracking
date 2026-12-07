@@ -70,6 +70,32 @@ export function getPeriodCycleForDate(
   );
 }
 
+/**
+ * Bitişi işaretlenmiş ama bu güne uzatılabilecek regl.
+ *
+ * Kullanıcı "bitti" dedikten sonra kanama sürerse bitişi ileri alabilmeli.
+ * Bu olmadan, bitişten sonraki güne dokunmak yalnızca "adetim başladı"
+ * sunuyordu ve önceki reglin birkaç gün arkasına yeni bir döngü açılıyordu.
+ */
+export function getExtendableCycle(date: ISODate, cycles: readonly Cycle[]): Cycle | null {
+  const cycle = getCurrentCycle(cycles, date);
+  if (!cycle?.periodEndDate) return null;
+  if (cycle.periodEndDate >= date) return null;
+  if (date > addDays(cycle.startDate, MAX_PLAUSIBLE_PERIOD_LENGTH - 1)) return null;
+  return cycle;
+}
+
+/**
+ * Bu tarihte yeni bir regl başlatılabilir mi: komşu başlangıçlardan en az
+ * en kısa makul döngü kadar uzak olmalı. Daha yakın bir başlangıç, gerçek bir
+ * döngü değil, çoğunlukla süren kanamanın yanlışlıkla yeniden girilmesidir.
+ */
+export function isTooSoonForNewPeriod(date: ISODate, cycles: readonly Cycle[]): boolean {
+  return cycles.some(
+    (cycle) => cycle.startDate !== date && Math.abs(daysBetween(cycle.startDate, date)) < MIN_PLAUSIBLE_CYCLE_LENGTH,
+  );
+}
+
 /** Verilen günde başlayan döngü kaydı. */
 export function getCycleStartingOn(
   date: ISODate,

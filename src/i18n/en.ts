@@ -51,6 +51,7 @@ export const en: Messages = {
     temperatureRange: "Temperature must be between 34 and 43 °C.",
     invalidBackup: "This file isn't a valid Döngüm backup or it's damaged. Your entries were not changed.",
     periodOverlap: "These dates overlap with another period you've logged.",
+    tooSoon: "A new period can start at least 15 days after the previous one began. If you're still bleeding, move the previous period's last day here instead.",
     lengthRange: (field, min, max) =>
       `${field === "cycleLength" ? "Cycle length" : "Period length"} must be between ${min} and ${max} days.`,
   },
@@ -289,6 +290,7 @@ export const en: Messages = {
     late: (n) => `Your period is ${plural(n, "day", "days")} late`,
     endMarkedToday: "You marked today as the last day.",
     undo: "Undo",
+    stillBleedingHint: "Still bleeding? You can move the last day to today.",
     periodEnded: "My period ended",
     periodStarted: "My period started",
     nextPeriod: "Next period",

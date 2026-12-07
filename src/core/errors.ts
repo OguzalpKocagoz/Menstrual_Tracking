@@ -23,6 +23,7 @@ export type UserErrorCode =
   | "temperatureRange"
   | "lengthRange"
   | "periodOverlap"
+  | "tooSoon"
   | "invalidBackup";
 
 export interface UserErrorParams {

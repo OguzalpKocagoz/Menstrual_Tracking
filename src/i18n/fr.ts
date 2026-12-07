@@ -55,6 +55,7 @@ export const fr: Messages = {
     temperatureRange: "La température doit être comprise entre 34 et 43 °C.",
     invalidBackup: "Ce fichier n’est pas une sauvegarde Döngüm valide ou il est endommagé. Vos données n’ont pas été modifiées.",
     periodOverlap: "Ces dates chevauchent d’autres règles déjà enregistrées.",
+    tooSoon: "De nouvelles règles ne peuvent commencer qu’au moins 15 jours après le début des précédentes. Si vous saignez encore, déplacez plutôt ici le dernier jour des règles précédentes.",
     lengthRange: (field, min, max) =>
       `${field === "cycleLength" ? "La durée du cycle" : "La durée des règles"} doit être comprise entre ${min} et ${max} jours.`,
   },
@@ -293,6 +294,7 @@ export const fr: Messages = {
     late: (n) => `Vos règles ont ${plural(n, "jour", "jours")} de retard`,
     endMarkedToday: "Vous avez marqué aujourd’hui comme dernier jour.",
     undo: "Annuler",
+    stillBleedingHint: "Vous saignez encore ? Vous pouvez déplacer le dernier jour à aujourd’hui.",
     periodEnded: "Mes règles sont finies",
     periodStarted: "Mes règles ont commencé",
     nextPeriod: "Prochaines règles",

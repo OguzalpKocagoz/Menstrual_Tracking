@@ -73,6 +73,7 @@ export const tr = {
     temperatureRange: "Sıcaklık 34–43 °C arasında olmalı.",
     invalidBackup: "Bu dosya geçerli bir Döngüm yedeği değil ya da bozulmuş. Kayıtlarına dokunulmadı.",
     periodOverlap: "Bu tarihler kayıtlı başka bir reglinle çakışıyor.",
+    tooSoon: "Yeni regl, bir öncekinin başlangıcından en az 15 gün sonra başlayabilir. Kanama sürüyorsa önceki reglin bitişini bu güne al.",
     lengthRange: (field: "cycleLength" | "periodLength", min: number, max: number) =>
       `${field === "cycleLength" ? "Döngü uzunluğu" : "Regl süresi"} ${min}–${max} gün arasında olmalı.`,
   },
@@ -320,6 +321,7 @@ export const tr = {
     late: (n: number) => `Adetin ${n} gün gecikti`,
     endMarkedToday: "Bitişi bugün olarak işaretledin.",
     undo: "Geri al",
+    stillBleedingHint: "Kanama hâlâ sürüyorsa bitişi bugüne alabilirsin.",
     periodEnded: "Adetim bitti",
     periodStarted: "Adetim başladı",
     nextPeriod: "Sıradaki adet",

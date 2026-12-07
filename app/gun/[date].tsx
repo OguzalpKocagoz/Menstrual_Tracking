@@ -4,6 +4,7 @@ import { Alert } from "react-native";
 import {
   FLOW_INTENSITIES,
   getCycleStartingOn,
+  getExtendableCycle,
   getPeriodCycleForDate,
   isISODate,
   MOODS,
@@ -53,6 +54,7 @@ export default function DayScreen() {
     return {
       periodCycle: getPeriodCycleForDate(date, cycleData.data.cycles, today),
       startingCycle: getCycleStartingOn(date, cycleData.data.cycles),
+      extendable: getExtendableCycle(date, cycleData.data.cycles),
     };
   }, [cycleData.data, date, today]);
 
@@ -76,6 +78,7 @@ export default function DayScreen() {
 
   const periodCycle = periodInfo?.periodCycle ?? null;
   const startingCycle = periodInfo?.startingCycle ?? null;
+  const extendable = periodInfo?.extendable ?? null;
   const actionError = start.error ?? end.error ?? removeCycle.error;
 
   return (
@@ -97,6 +100,14 @@ export default function DayScreen() {
                 onPress={() => end.mutate({ date, cycleId: periodCycle.id })}
               />
             )
+          ) : extendable ? (
+            // Bitişten sonraki birkaç gün: yeni regl değil, öncekinin uzaması.
+            <Button
+              variant="secondary"
+              label={t.day.endHere}
+              loading={end.isPending}
+              onPress={() => end.mutate({ date, cycleId: extendable.id })}
+            />
           ) : (
             <Button
               variant="secondary"

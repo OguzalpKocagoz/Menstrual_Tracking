@@ -53,6 +53,7 @@ export const ptBR: Messages = {
     temperatureRange: "A temperatura deve estar entre 34 e 43 °C.",
     invalidBackup: "Este arquivo não é um backup válido do Döngüm ou está danificado. Seus registros não foram alterados.",
     periodOverlap: "Essas datas coincidem com outra menstruação já registrada.",
+    tooSoon: "Uma nova menstruação só pode começar pelo menos 15 dias depois do início da anterior. Se o sangramento continua, mova para cá o último dia da menstruação anterior.",
     lengthRange: (field, min, max) =>
       `${field === "cycleLength" ? "A duração do ciclo" : "A duração da menstruação"} deve estar entre ${min} e ${max} dias.`,
   },
@@ -291,6 +292,7 @@ export const ptBR: Messages = {
     late: (n) => `Sua menstruação está ${plural(n, "dia", "dias")} atrasada`,
     endMarkedToday: "Você marcou hoje como o último dia.",
     undo: "Desfazer",
+    stillBleedingHint: "Ainda sangrando? Você pode mover o último dia para hoje.",
     periodEnded: "Minha menstruação acabou",
     periodStarted: "Minha menstruação começou",
     nextPeriod: "Próxima menstruação",

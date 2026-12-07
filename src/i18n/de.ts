@@ -53,6 +53,7 @@ export const de: Messages = {
     temperatureRange: "Die Temperatur muss zwischen 34 und 43 °C liegen.",
     invalidBackup: "Diese Datei ist keine gültige Döngüm-Sicherung oder beschädigt. Deine Einträge wurden nicht verändert.",
     periodOverlap: "Diese Tage überschneiden sich mit einer anderen eingetragenen Periode.",
+    tooSoon: "Eine neue Periode kann frühestens 15 Tage nach Beginn der vorherigen anfangen. Wenn die Blutung noch anhält, verschiebe stattdessen den letzten Tag der vorherigen Periode hierher.",
     lengthRange: (field, min, max) =>
       `${field === "cycleLength" ? "Die Zykluslänge" : "Die Periodenlänge"} muss zwischen ${min} und ${max} Tagen liegen.`,
   },
@@ -291,6 +292,7 @@ export const de: Messages = {
     late: (n) => `Deine Periode ist ${plural(n, "Tag", "Tage")} überfällig`,
     endMarkedToday: "Du hast heute als letzten Tag markiert.",
     undo: "Rückgängig",
+    stillBleedingHint: "Blutest du noch? Du kannst den letzten Tag auf heute verschieben.",
     periodEnded: "Meine Periode ist vorbei",
     periodStarted: "Meine Periode hat begonnen",
     nextPeriod: "Nächste Periode",

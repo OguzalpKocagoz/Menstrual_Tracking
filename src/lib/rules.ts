@@ -3,6 +3,7 @@ import {
   computeCycleStats,
   daysBetween,
   FLOW_INTENSITIES,
+  isTooSoonForNewPeriod,
   MAX_PLAUSIBLE_PERIOD_LENGTH,
   MOODS,
   predictUpcomingPeriods,
@@ -79,6 +80,15 @@ export function assertNoOverlap(startDate: ISODate, endDate: ISODate, cycles: re
     return startDate <= cycleEnd && endDate >= cycle.startDate;
   });
   if (clash) throw new UserError("periodOverlap");
+}
+
+/**
+ * Yeni bir regl, komşu başlangıçlardan en az 15 gün uzakta olmalı. Daha yakını
+ * çoğunlukla süren kanamanın yanlışlıkla "adetim başladı" diye girilmesidir ve
+ * o anki döngüyü bozar (halka yeniden 1. güne döner).
+ */
+export function assertStartAllowed(date: ISODate, cycles: readonly Cycle[]): void {
+  if (isTooSoonForNewPeriod(date, cycles)) throw new UserError("tooSoon");
 }
 
 export function assertPeriodRange(startDate: ISODate, periodEndDate: ISODate | null): void {

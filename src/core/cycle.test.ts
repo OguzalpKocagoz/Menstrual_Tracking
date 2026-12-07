@@ -6,6 +6,7 @@ import {
   buildCycleOverview,
   getCycleDay,
   getCycleStartingOn,
+  getExtendableCycle,
   getDaysUntilFertileWindow,
   getFertileWindowDays,
   getFertilityLevel,
@@ -14,6 +15,7 @@ import {
   getPhaseForDate,
   getPhaseRanges,
   isPeriodDay,
+  isTooSoonForNewPeriod,
   predictUpcomingPeriods,
 } from "./predict";
 import { computeCycleStats, getCycleLengths, getPeriodLengths } from "./stats";
@@ -529,5 +531,29 @@ describe("tahmin isabeti", () => {
     ]);
 
     expect(accuracy.samples[0]?.actual).toBe("2026-02-03");
+  });
+});
+
+describe("bitişi uzatma ve çok yakın başlangıç", () => {
+  const ended: Cycle[] = [{ id: "a", startDate: "2026-10-01", periodEndDate: "2026-10-04" }];
+
+  it("bitişten sonraki günler önceki reglin uzaması sayılır", () => {
+    expect(getExtendableCycle("2026-10-05", ended)?.id).toBe("a");
+    expect(getExtendableCycle("2026-10-12", ended)?.id).toBe("a");
+  });
+
+  it("bitiş günü, regl içi ve 12 günü aşan tarih uzatılamaz", () => {
+    expect(getExtendableCycle("2026-10-04", ended)).toBeNull();
+    expect(getExtendableCycle("2026-10-02", ended)).toBeNull();
+    expect(getExtendableCycle("2026-10-13", ended)).toBeNull();
+    expect(getExtendableCycle("2026-10-05", [{ ...ended[0]!, periodEndDate: null }])).toBeNull();
+  });
+
+  it("önceki ya da sonraki başlangıca 15 günden yakın yeni regl çok erken sayılır", () => {
+    expect(isTooSoonForNewPeriod("2026-10-06", ended)).toBe(true);
+    expect(isTooSoonForNewPeriod("2026-10-15", ended)).toBe(true);
+    expect(isTooSoonForNewPeriod("2026-10-16", ended)).toBe(false);
+    expect(isTooSoonForNewPeriod("2026-09-17", ended)).toBe(true);
+    expect(isTooSoonForNewPeriod("2026-10-01", ended)).toBe(false);
   });
 });

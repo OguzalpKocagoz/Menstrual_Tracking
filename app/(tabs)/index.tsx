@@ -4,6 +4,7 @@ import {
   buildCycleOverview,
   getCurrentCycle,
   getCycleInsights,
+  getExtendableCycle,
   getPhaseRanges,
   getPredictionWindow,
   type CycleOverview,
@@ -75,6 +76,7 @@ export default function TodayScreen() {
       overview,
       current,
       endedToday: current?.periodEndDate === today,
+      extendable: getExtendableCycle(today, data.cycles),
       ranges: getPhaseRanges(overview.stats),
       todayLog: data.logs.find((log) => log.date === today) ?? null,
       window: overview.nextPeriod ? getPredictionWindow(overview.nextPeriod, overview.stats) : null,
@@ -92,7 +94,7 @@ export default function TodayScreen() {
     );
   }
 
-  const { overview, current, endedToday, ranges, todayLog, window, insights } = view;
+  const { overview, current, endedToday, extendable, ranges, todayLog, window, insights } = view;
   const text = ringText(t, overview, endedToday);
   const cycleLength = Math.max(15, Math.round(overview.stats.medianCycleLength));
   const mutationError = start.error ?? end.error ?? undo.error;
@@ -124,6 +126,17 @@ export default function TodayScreen() {
           loading={end.isPending}
           onPress={() => end.mutate({ date: today })}
         />
+      ) : extendable ? (
+        // "Bitti" dendikten sonra kanama sürdüyse: yeni döngü açmak yerine bitiş ileri alınır.
+        <Card style={{ alignItems: "center" }}>
+          <Body center>{t.today.stillBleedingHint}</Body>
+          <Button
+            variant="secondary"
+            label={t.day.endHere}
+            loading={end.isPending}
+            onPress={() => end.mutate({ date: today, cycleId: extendable.id })}
+          />
+        </Card>
       ) : (
         <Button label={t.today.periodStarted} loading={start.isPending} onPress={() => start.mutate(today)} />
       )}
